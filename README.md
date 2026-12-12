@@ -73,8 +73,10 @@ python3 tests/test_optimiser.py           # optimiser search-quality gate
 ```
 
 `tests/test_market.py` checks the weekly transfer and injury scan against in-season
-state (roster snapshots the scan saves week by week). On a fresh clone that state
-does not exist, and 5 of its checks fail.
+state (the live bootstrap and the per-gameweek files the scan saves week by week). On a
+fresh clone that state does not exist, so it prints SKIP and exits cleanly. Likewise
+`tests/test_squad.py` and `tests/test_optimiser.py` skip their live-pool checks until a
+projection file exists (`python3 -m bw_model.project 4 3`).
 
 ### Weekly use during a season
 

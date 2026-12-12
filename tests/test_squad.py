@@ -62,8 +62,10 @@ def main():
     import csv
     src = sorted((ROOT / "data").glob("bw_projections_gw*_h*.csv"),
                  key=lambda f: f.stat().st_mtime, reverse=True)
-    check(bool(src), "a projections file exists to test against")
-    if src:
+    if not src:
+        print("  skip  no data/bw_projections_gw*_h*.csv (needs live FPL data: run "
+              "`python3 scripts/fetch_data.py` then `python3 -m bw_model.project 4 3`)")
+    else:
         pool = P.load(str(src[0]))
         check(len(P.build(pool)) == 15, "numeric-id pool builds a legal 15")
         named = [dict(p, id=p["name"]) for p in pool]
