@@ -23,7 +23,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HIST = DATA / "history"
 SEASONS = ("2024-25", "2025-26")
-VAASTAV = "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data"
+# Pinned databank commit, so the backtest inputs are byte-for-byte reproducible.
+VAASTAV_COMMIT = "7ca01d3821a68ced454cd1f2195be40ed697629b"
+VAASTAV = f"https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/{VAASTAV_COMMIT}/data"
 FPL = "https://fantasy.premierleague.com/api"
 UA = {"User-Agent": "fpl-projection-backtest/1.0"}
 

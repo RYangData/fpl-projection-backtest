@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Standard library only, so there are no pip dependencies to cache.
+      # The backtest inputs (two seasons from a pinned databank commit) are cached instead.
+      - name: Cache backtest data
+        uses: actions/cache@v4
+        with:
+          path: data/history
+          key: history-${{ hashFiles('scripts/fetch_data.py') }}
+
+      - name: Fetch backtest data (public, no key)
+        run: |
+          if [ ! -f data/history/team_ids.json ]; then
+            python scripts/fetch_data.py --history
+          fi
+
+      - name: Byte-compile every module
+        run: python -m compileall -q bw_model backtest model analysis agents archive scripts tests weekly.py
+
+      - name: Unit assertions
+        run: python tests/test_core.py
+
+      - name: Walk-forward backtest gate
+        run: python tests/test_gate.py
+
+      - name: Squad gate (live-pool checks skip without a projection file)
+        run: python tests/test_squad.py
+
+      - name: Optimiser gate (live-pool checks skip without a projection file)
+        run: python tests/test_optimiser.py
+
+      - name: Market scan (skips without in-season state)
+        run: python tests/test_market.py
