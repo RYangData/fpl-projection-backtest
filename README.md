@@ -22,6 +22,7 @@ predictions. CI reproduces it on every push; the quickstart below reproduces it 
 | season points-per-game | 1.479 | 0.563 | 3.313 |
 | form, last 6 gameweeks | 1.493 | 0.558 | 3.208 |
 | constant 2.7 | 2.479 | n/a | 0.501 |
+| position + fixture dummy | 3.040 | 0.035 | 1.401 |
 
 **prec@20** is the mean actual points of the 20 players a predictor ranks highest each
 gameweek, the quantity that turns into a squad.
@@ -49,19 +50,97 @@ python3 tests/test_gate.py                # the backtest above, ~3 s      -> GAT
 python3 tests/test_squad.py               # squad-level backtest, ~1 min  -> SQUAD GATE PASSED
 ```
 
-## How it works
+## Architecture
 
 ```mermaid
 flowchart LR
-    D[Vaastav databank<br/>2024-25, 2025-26] --> H[backtest/harness.py<br/>walk-forward replay]
-    H -->|rows from earlier<br/>gameweeks only| E[engine<br/>backtest/engine.py]
-    H -->|same rows| B[baseline ladder<br/>backtest/baselines.py]
-    E --> S[score vs actual points<br/>MAE, rho, prec@20, calibration]
-    B --> S
-    S --> G{tests/test_gate.py<br/>floors, must-beat list,<br/>clustered bootstrap CIs}
-    F[FPL API<br/>bootstrap, fixtures] --> P[bw_model/project.py<br/>live projection]
-    P --> O[model/pick_squad.py<br/>squad optimiser]
+    V["Vaastav databank<br/>pinned commit"]:::store --> FD["scripts/fetch_data.py"]:::code
+    API["FPL API<br/>bootstrap, fixtures"]:::store --> FD
+    FD --> HIST["data/history<br/>2024-25, 2025-26 CSVs"]:::store
+    FD --> LIVE["data/bootstrap.json<br/>data/fixtures.json"]:::store
+    CTRL["bw_model/control.py<br/>model parameters"]:::code
+
+    subgraph BT["Backtest, run by CI"]
+        HAR["backtest/harness.py<br/>walk-forward replay"]:::code
+        ENG["backtest/engine.py"]:::code
+        BAS["backtest/baselines.py<br/>LADDER"]:::code
+        SQB["backtest/squad_backtest.py"]:::code
+        GATE{"tests/test_gate.py<br/>tests/test_squad.py"}:::code
+        HAR --> ENG & BAS
+        ENG & BAS --> GATE
+        SQB --> GATE
+    end
+
+    subgraph WK["Live season path"]
+        MKT["bw_model/market.py<br/>team news scan"]:::code
+        PRJ["bw_model/project.py<br/>live projection"]:::code
+        CSV["bw_projections_gw_h.csv"]:::store
+        AUD["availability.audit"]:::code
+        TRF["model/transfers.py<br/>ranked by XI-EP delta"]:::code
+        PICK["model/pick_squad.py<br/>drafts A, B, C"]:::code
+        MKT -. "then" .-> PRJ
+        PRJ --> CSV
+        PRJ -. "then" .-> AUD
+        CSV --> TRF & PICK
+    end
+
+    HIST --> HAR & SQB & PRJ
+    LIVE --> MKT & PRJ & AUD
+    CTRL -.-> ENG & PRJ
+    TRF & PICK --> MGR["manager picks the team"]:::human
+    MGR --> LED["model/ledger.py<br/>confirm, score"]:::store
+
+    classDef code fill:#e6f4f1,stroke:#0f766e,color:#15171c;
+    classDef agent fill:#fdf1e3,stroke:#b45309,color:#15171c;
+    classDef store fill:#eef1f5,stroke:#475569,color:#15171c;
+    classDef human fill:#e8eefc,stroke:#1d4ed8,color:#15171c;
 ```
+
+Two paths share one data fetch and one parameter file. The backtest path replays history
+through `backtest/engine.py` and the baseline ladder and is what CI runs; the live path
+(`weekly.py` runs the market scan, projection, availability audit and transfer ranking in
+that order) reads the current FPL API and never touches the backtest. `bw_model/project.py`
+and `backtest/engine.py` are separate implementations, so a green gate says nothing about
+the live path; `availability.audit` is the only check on it.
+
+## Workflow: the walk-forward gate
+
+```mermaid
+flowchart TD
+    W["ingest 2024-25 in full<br/>as warm-up"]:::code --> G["next 2025-26 gameweek, 1 to 38"]:::code
+    G --> N{"at least 50 player rows?"}:::code
+    N -- no --> MORE
+    N -- yes --> SC["scrub points, minutes, bonus<br/>and other outcomes"]:::code
+    SC --> P["engine and every baseline<br/>predict from earlier gameweeks"]:::code
+    P --> S["score this gameweek:<br/>prec@20, MAE"]:::code
+    S --> I["ingest the gameweek's results"]:::code
+    I --> MORE{"gameweeks left?"}:::code
+    MORE -- yes --> G
+    MORE -- no --> C1{"prec@20 at least 4.10?"}:::code
+    C1 -- yes --> C2{"MAE at most 1.00?"}:::code
+    C2 -- yes --> C3{"prec@20 above each of<br/>6 MUST_BEAT baselines?"}:::code
+    C3 -- yes --> CI["gameweek-clustered bootstrap CI<br/>printed, not gated"]:::code
+    CI --> C4{"calibration slope<br/>in 0.85 to 1.20?"}:::code
+    C4 -- yes --> C5{"top-decile actual / predicted<br/>in 0.95 to 1.15?"}:::code
+    C1 & C2 & C3 & C4 & C5 -- no --> F["add to fails,<br/>keep checking"]:::code
+    C5 -- yes --> E{"any fails?"}:::code
+    F -.-> E
+    E -- yes --> FAIL["GATE FAILED, exit 1"]:::code
+    E -- no --> PASS["GATE PASSED, exit 0"]:::code
+
+    classDef code fill:#e6f4f1,stroke:#0f766e,color:#15171c;
+    classDef agent fill:#fdf1e3,stroke:#b45309,color:#15171c;
+    classDef store fill:#eef1f5,stroke:#475569,color:#15171c;
+    classDef human fill:#e8eefc,stroke:#1d4ed8,color:#15171c;
+```
+
+Every predictor sees only gameweeks before the one it is scoring, with the outcome columns
+removed from the candidate rows. All five checks run and failures are collected, so a
+failing run lists every broken threshold at once. The bootstrap interval is printed for
+each baseline (and labelled significant when its lower bound is above zero), but the gate
+itself fails only on the point estimate.
+
+## How it works
 
 `backtest/harness.py` ingests the warm-up season, then for each test gameweek hands every
 predictor only rows from earlier gameweeks, with outcome columns scrubbed from the
@@ -104,7 +183,7 @@ test files. Results from a fresh clone in a cleared environment:
 | Test | What it checks | Fresh clone |
 |---|---|---|
 | `tests/test_core.py` | unit assertions, one per defect found in review | ALL CHECKS PASSED |
-| `tests/test_gate.py` | walk-forward backtest: prec@20 >= 4.1, MAE <= 1.0, beats 6 baselines with CIs above zero, calibration slope 1.090 within [0.85, 1.20] | GATE PASSED |
+| `tests/test_gate.py` | walk-forward backtest: prec@20 >= 4.10, MAE <= 1.00, prec@20 above 6 baselines (bootstrap CIs reported, all currently above zero), calibration slope 1.090 within [0.85, 1.20], top-decile actual/predicted within [0.95, 1.15] | GATE PASSED |
 | `tests/test_squad.py` | squad built from pre-deadline data, carried with one transfer a week, real XI scored | PASSED, 46.45 pts/gw (floor 43.0); the live-pool check skips |
 | `tests/test_optimiser.py` | search quality of `pick_squad.build` on a live projection | SKIP, needs a projection file |
 | `tests/test_market.py` | weekly transfer and injury scan | SKIP, needs in-season state |
