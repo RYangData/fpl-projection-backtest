@@ -26,7 +26,26 @@ def check(cond, label):
     print(f"  {'pass' if cond else 'FAIL'}  {label}")
 
 
+def missing_season_state():
+    """What in-season state is absent, or None if the checks can run.
+
+    These checks read the live FPL bootstrap plus per-gameweek live files
+    (data/gw<N>_live.json) that the weekly scan saves during a season, and some
+    assertions name players from the 2026-27 season. A fresh clone has none of
+    that, so the test skips instead of failing.
+    """
+    if not (M.DATA / "bootstrap.json").exists():
+        return "data/bootstrap.json (run: python3 scripts/fetch_data.py)"
+    if not any(M.DATA.glob("gw*_live.json")):
+        return "data/gw<N>_live.json files saved by the weekly scan during a season"
+    return None
+
+
 def main():
+    missing = missing_season_state()
+    if missing:
+        print(f"SKIP - test_market.py needs in-season roster state that is not present: {missing}")
+        return 0
     boot = M.load_boot()
 
     print("\nthe club-name vocabularies must agree")

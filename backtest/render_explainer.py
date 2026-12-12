@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Render a PLAIN-LANGUAGE explainer of the model — the version you send a mate.
+Render a PLAIN-LANGUAGE explainer of the model, for a non-technical reader.
 
 Distinct from render_maths.py, which is the technical document (Poisson equations, fitted
 weights, parameter provenance). This one assumes no maths and leads with the stories: what
@@ -8,7 +8,7 @@ the model got wrong, what fixed it, and what it still can't do.
 
 Numbers are computed live so the page cannot drift from the model.
 
-Run: python3 backtest/render_explainer.py -> reports/explainer-for-a-mate.html
+Run: python3 backtest/render_explainer.py -> reports/model-explainer.html
 """
 import csv
 import collections
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from bw_model import control as C  # noqa: E402
 
-OUT = ROOT / "reports" / "explainer-for-a-mate.html"
+OUT = ROOT / "reports" / "model-explainer.html"
 HIST = ROOT / "data" / "history"
 
 
