@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPL &mdash; Barcola &amp; the current-season blend (GW3)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ background:#0b1220;color:#e6edf5;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:23px;letter-spacing:-.2px}
+.sub{color:#7d9ec4;margin:4px 0 18px;font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.bar div{background:#14243c;border:1px solid #22375a;border-radius:8px;padding:7px 13px;font-size:12px}
+.bar b{color:#4ade80}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#14243c;border:1px solid #22375a;color:#a9c4e0;border-radius:8px 8px 0 0;
+ padding:9px 15px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1d3557;color:#fff;border-color:#3b6ea5}
+.tab .m{display:block;font-size:11px;font-weight:400;color:#7d9ec4;margin-top:2px}
+.tab.on .m{color:#bcd6ee}
+.panel{display:none}.panel.on{display:block}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px;font-size:12px}
+.meta span{background:#0f1c30;border:1px solid #1e3352;border-radius:6px;padding:5px 11px}
+.pitch{background:linear-gradient(#123021,#0d2318);border:1px solid #1d4230;
+ border-radius:12px;padding:22px 14px;margin-bottom:18px}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.row:last-child{margin-bottom:0}
+.card{background:#101d33;border:1px solid #25406a;border-radius:9px;padding:9px;
+ width:132px;position:relative;text-align:center}
+.card.c{border-color:#4ade80;box-shadow:0 0 0 1px #4ade80 inset}
+.card.v{border-color:#facc15}
+.nm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:11px;color:#8fb0d0;margin-top:1px}
+.st{font-size:11px;color:#cfe0f2;margin-top:5px}
+.st b{color:#4ade80}
+.dc{font-size:10px;color:#f0abfc;margin-top:2px}
+.badge{position:absolute;top:-7px;right:-6px;width:22px;height:22px;border-radius:50%;
+ font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.badge.c{background:#4ade80;color:#08131f}.badge.v{background:#facc15;color:#08131f}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:#7d9ec4;margin:16px 0 9px}
+.bench{display:flex;gap:10px;flex-wrap:wrap}
+.bench .card{background:#0d1729;border-color:#1e3352;width:124px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.why th{text-align:left;color:#7d9ec4;font-size:11px;text-transform:uppercase;
+ letter-spacing:.6px;padding:6px 9px;border-bottom:1px solid #22375a}
+table.why td{padding:9px;border-bottom:1px solid #16273f;vertical-align:top}
+table.why td.num{text-align:right;font-variant-numeric:tabular-nums;color:#cfe0f2;width:52px}
+table.why td.rs{color:#b8cde4;line-height:1.55}
+table.why td.rs b{color:#4ade80}
+table.why .warn{color:#fbbf24}
+table.why .pp{display:block;font-size:11px;color:#7d9ec4;font-weight:400;margin-top:2px}
+.caveat{background:#241a10;border:1px solid #5c4420;border-left:3px solid #fbbf24;
+ border-radius:0 9px 9px 0;padding:13px 16px;margin-bottom:18px;font-size:12.5px;
+ line-height:1.65;color:#f0dfc0}
+.caveat b{color:#fcd34d}
+.caveat code{background:#3a2c14;padding:1px 5px;border-radius:4px;font-size:11.5px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid #1a2c47}
+th{color:#7d9ec4;font-weight:600;font-size:11px;text-transform:uppercase}
+.ok{color:#4ade80;font-weight:700}.bad{color:#f87171;font-weight:700}
+.note{background:#131f36;border-left:3px solid #3b6ea5;padding:11px 14px;border-radius:0 7px 7px 0;
+ font-size:12px;color:#b9d0e6;margin-top:16px}
+.note b{color:#e6edf5}
+a{color:#7dd3fc}
+</style></head>
+<body><div class="wrap">
+<h1>Can Barcola get in? &mdash; and the three bugs that answering it found</h1>
+<div class="sub">GW3, 3-gameweek horizon, 596 players. Feed refreshed 2026-09-03.</div>
+
+<div class="bar"><div>Barcola <b>1.98</b> EP/gw</div><div>rank <b>86</b> of 263 MIDs</div>
+<div>in the squad? <b style="color:#f87171">no</b></div>
+<div>bugs fixed <b>3</b></div><div>tests added <b>21</b></div><div>audit <b>clean</b></div></div>
+
+<div class="caveat"><b>Short answer: no, and not narrowly.</b>
+Barcola projects <code>3.64 pts/start &times; P(start) 0.544 = 1.98 EP/gw</code>. The bar is the
+10th-best midfielder at <b>4.12/gw</b>. Even at a nailed <b>P(start) 0.90</b> he would need
+<b>4.57 points per start</b> &mdash; more than Szoboszlai (4.45), Wirtz (4.41) or Gakpo (4.29)
+manage. He has to be undroppable immediately <i>and</i> Liverpool&rsquo;s best attacker.
+He misses under pure-EP, differential, heavy-differential and DC-tilted drafts alike.<br><br>
+<b>The model is not being unfair to him.</b> It has zero Premier League data, so it uses the
+average-newcomer prior, and because he was not registered for GW1 or GW2 it correctly does
+<i>not</i> read his zero starts as evidence he is benched. Liverpool also rotate hard &mdash;
+Wirtz 0.675, Isak 0.743 &mdash; so &ldquo;nailed immediately&rdquo; is a real assumption, not a formality.
+<b>Waiting costs almost nothing:</b> he is 1.1% owned, and two starts will move his P(start)
+from 0.544 to roughly 0.87 on their own.</div>
+
+<div class="note"><b>Answering this found three bugs, and the third was the biggest of the season.</b>
+All three are the same fault: <b>the history axis cannot see the current season.</b>
+<br><br><b>1. <code>if_start</code> mixed units.</b> The newcomer path reported points-per-start
+<i>per game</i>; the established path reported a <i>3-gameweek total</i>. Same column. Barcola read
+3.71 against Szoboszlai&rsquo;s 13.36 and looked 3.5&times; worse when the real gap was 3.71 vs 4.45 a
+game. EP was fine &mdash; but the first break-even table I showed you was computed off this column
+and was wrong.
+<br><br><b>2. The newcomer prior was price-only, for five gameweeks.</b> Of 171 fit players who
+played 60+ minutes in <i>both</i> gameweeks, <b>89 read P(start) &lt; 0.70</b>, most pinned at exactly
+<code>0.129</code> despite 90/90. Measured on 2025-26 (472 newcomers, 4,980 rows): a newcomer who
+starts once starts again <b>84.8%</b> of the time. Blending at k=0.5 <b>halves log-loss, 0.4327 &rarr; 0.2139</b>.
+<br><br><b>3. The fitted logistic had the same blindness.</b> Found by a new audit invariant, not by
+reading code. 35 fit players who started both gameweeks still read P(start) &lt; 0.60 &mdash; every one
+had an injury-hit or role-changed 25-26. Walk-forward replay (369 players, 5,370 rows):
+logistic alone <b>0.6116</b>, current-season rate alone <b>0.8280</b>, blended at k=1.5 <b>0.3964</b>.
+Neither source works alone.</div>
+
+<h3>Players the model was hiding from you</h3>
+<table class="why"><tr><th>player</th><th>pos</th><th>P(start) before</th><th>after</th>
+<th>EP/gw now</th><th>owned</th></tr><tr><td>Wissa</td><td>FWD</td><td class='num'>0.246</td><td class='num'>0.677</td><td class='num'>3.47</td><td class='num'>13.0%</td></tr><tr><td>Isak</td><td>FWD</td><td class='num'>0.401</td><td class='num'>0.743</td><td class='num'>3.43</td><td class='num'>16.7%</td></tr><tr><td>Havertz</td><td>FWD</td><td class='num'>0.368</td><td class='num'>0.729</td><td class='num'>3.41</td><td class='num'>6.9%</td></tr><tr><td>Ødegaard</td><td>MID</td><td class='num'>0.466</td><td class='num'>0.771</td><td class='num'>3.21</td><td class='num'>11.2%</td></tr><tr><td>Branthwaite</td><td>DEF</td><td class='num'>0.189</td><td class='num'>0.653</td><td class='num'>2.47</td><td class='num'>1.8%</td></tr><tr><td>Mosquera</td><td>DEF</td><td class='num'>0.316</td><td class='num'>0.707</td><td class='num'>3.09</td><td class='num'>4.8%</td></tr><tr><td>van Ewijk</td><td>DEF</td><td class='num'>0.129</td><td class='num'>0.826</td><td class='num'>2.86</td><td class='num'>11.9%</td></tr><tr><td>Tzolakis</td><td>GK</td><td class='num'>0.129</td><td class='num'>0.863</td><td class='num'>2.85</td><td class='num'>7.5%</td></tr></table>
+<div class="note" style="border-color:#4ade80">Wissa at 0.246 on 90/90 minutes was a hidden
+top-three forward. Isak, Havertz and &Oslash;degaard were all unpickable. These were not close calls.</div>
+
+<h3>Wildcard squad, rebuilt on the corrected model</h3>
+<div class="meta"><span>3-5-2</span>
+<span>&pound;100.0m</span>
+<span>XI EP <b style="color:#4ade80">47.93</b>/gw</span>
+<span>bench &pound;19.7m</span>
+<span>11 transfers</span><span>all checks pass</span></div>
+<div class="pitch"><div class="row"><div class="card"><div class="nm">Lammens</div><div class="tm">MUN &middot; GK &middot; &pound;5.0m</div><div class="st"><b>3.56</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 14% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div></div><div class="row"><div class="card"><div class="nm">Gabriel</div><div class="tm">ARS &middot; DEF &middot; &pound;8.0m</div><div class="st"><b>4.72</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 26% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">White</div><div class="tm">ARS &middot; DEF &middot; &pound;5.5m</div><div class="st"><b>4.06</b> EP/gw</div><div class="dc">P(start) 0.86 &middot; 7% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Van Hecke</div><div class="tm">TOT &middot; DEF &middot; &pound;4.9m</div><div class="st"><b>4.03</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 8% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#4ade80">keep</span></div></div></div><div class="row"><div class="card v"><div class="badge v">V</div><div class="nm">B.Fernandes</div><div class="tm">MUN &middot; MID &middot; &pound;12.0m</div><div class="st"><b>5.22</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 49% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Ndiaye</div><div class="tm">MCI &middot; MID &middot; &pound;6.0m</div><div class="st"><b>4.28</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 13% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Tavernier</div><div class="tm">BOU &middot; MID &middot; &pound;6.0m</div><div class="st"><b>4.15</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 2% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">E.Le Fée</div><div class="tm">SUN &middot; MID &middot; &pound;5.9m</div><div class="st"><b>4.12</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 6% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Groß</div><div class="tm">BHA &middot; MID &middot; &pound;5.5m</div><div class="st"><b>4.08</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 15% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div></div><div class="row"><div class="card c"><div class="badge c">C</div><div class="nm">Haaland</div><div class="tm">MCI &middot; FWD &middot; &pound;15.5m</div><div class="st"><b>5.69</b> EP/gw</div><div class="dc">P(start) 0.93 &middot; 71% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">Calvert-Lewin</div><div class="tm">LEE &middot; FWD &middot; &pound;6.0m</div><div class="st"><b>4.02</b> EP/gw</div><div class="dc">P(start) 0.94 &middot; 26% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#4ade80">keep</span></div></div></div></div>
+<h3>Bench (in order)</h3><div class="bench"><div class="card"><div class="nm">Wieffer</div><div class="tm">BHA &middot; DEF &middot; &pound;5.0m</div><div class="st"><b>3.90</b> EP/gw</div><div class="dc">P(start) 0.81 &middot; 0% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">McBurnie</div><div class="tm">HUL &middot; FWD &middot; &pound;5.5m</div><div class="st"><b>3.43</b> EP/gw</div><div class="dc">P(start) 0.89 &middot; 2% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">De Cuyper</div><div class="tm">BHA &middot; DEF &middot; &pound;4.7m</div><div class="st"><b>3.66</b> EP/gw</div><div class="dc">P(start) 0.82 &middot; 16% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Leno</div><div class="tm">FUL &middot; GK &middot; &pound;4.5m</div><div class="st"><b>3.29</b> EP/gw</div><div class="dc">P(start) 0.96 &middot; 3% own</div><div class="dc" style="color:#8fb0d0"><span style="color:#fbbf24">buy</span></div></div></div>
+
+<div class="caveat"><b>Do not compare 47.93 with the 44.59 I quoted you before.</b>
+The blend raises P(start) for everyone who has been playing, so EP totals moved up on a new
+scale. Calibration check on the same replay: expected calibration error is now <b>0.033</b>
+against <b>+0.09 to +0.28 hot</b> for the old logistic &mdash; a big improvement &mdash; but it is
+still about <b>+0.05 hot</b> in the upper bands. At two gameweeks played specifically, players
+predicted above 0.85 actually started <b>82.3%</b> of the time against a predicted 92.0%.
+So read published EP as roughly <b>5% optimistic</b> this early. Rankings are barely affected;
+absolute totals are. I tried Beta-smoothing the observed rate to remove the residual and it made
+calibration worse at every setting, so it is left alone and documented.</div>
+
+<div class="note"><b>What is still not verified.</b> The walk-forward gate passes at prec@20
+<b>4.261</b>, but it <i>cannot see any of these three fixes</i> &mdash; <code>backtest/engine.py</code>
+is a separate code path with no newcomer branch and its own P(start). The evidence for these
+changes is the log-loss and calibration replays above, not the gate. That split between the
+backtest and the live pipeline has now hidden the majority of the bugs found this season and is
+the biggest structural risk left in the repo.</div>
+</div></body></html>

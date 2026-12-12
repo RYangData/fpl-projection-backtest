@@ -1,0 +1,974 @@
+{
+ "season": "2026-27",
+ "team": {
+  "my_team_url": "https://fantasy.premierleague.com/en/my-team",
+  "_my_team_url_note": "The user's live squad, incl. the pre-deadline unsaved state. LOGIN REQUIRED — urllib/curl get the logged-out shell, so this is browser-only (Playwright extension MCP, same route as the UCL model) or screenshot-and-transcribe.",
+  "points_url": "https://fantasy.premierleague.com/en/entry/{entry_id}/event/{gw}",
+  "entry_id": null,
+  "_entry_id_note": "Set your own FPL entry id here (or pass --entry-id). api/entry/{entry_id}/event/{gw}/picks/ returns the exact 15, captain, vice, bench order, active chip and bank for any FINISHED gw with no login; api/entry/{entry_id}/history/ gives points and rank per gw plus the chip log. Used by model/ledger.py score --gw N --entry-id <id>. my_team_url is the only route to the pre-deadline unsaved state."
+ },
+ "entries": [
+  {
+   "gw": 1,
+   "draft_used": "custom",
+   "status": "scored",
+   "confirmed_at": "2026-08-22T00:00:00+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Petrović|BOU",
+      "pos": "GK",
+      "team": "BOU",
+      "price": 4.5
+     },
+     {
+      "name": "Senesi|TOT",
+      "pos": "DEF",
+      "team": "TOT",
+      "price": 5.9
+     },
+     {
+      "name": "Tarkowski|EVE",
+      "pos": "DEF",
+      "team": "EVE",
+      "price": 6.0
+     },
+     {
+      "name": "Maguire|MUN",
+      "pos": "DEF",
+      "team": "MUN",
+      "price": 5.0
+     },
+     {
+      "name": "Szoboszlai|LIV",
+      "pos": "MID",
+      "team": "LIV",
+      "price": 7.0
+     },
+     {
+      "name": "Anderson|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 6.4
+     },
+     {
+      "name": "Enzo|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 6.9
+     },
+     {
+      "name": "Semenyo|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 8.5
+     },
+     {
+      "name": "Schade|BRE",
+      "pos": "MID",
+      "team": "BRE",
+      "price": 6.0
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.5
+     },
+     {
+      "name": "Thiago|BRE",
+      "pos": "FWD",
+      "team": "BRE",
+      "price": 8.0
+     }
+    ],
+    "bench": [
+     {
+      "name": "Dubravka|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.0
+     },
+     {
+      "name": "Calvert-Lewin|LEE",
+      "pos": "FWD",
+      "team": "LEE",
+      "price": 6.0
+     },
+     {
+      "name": "N.Williams|NFO",
+      "pos": "DEF",
+      "team": "NFO",
+      "price": 5.0
+     },
+     {
+      "name": "Van Hecke|TOT",
+      "pos": "DEF",
+      "team": "TOT",
+      "price": 4.9
+     }
+    ],
+    "captain": "Haaland|MCI",
+    "vice": "Petrović|BOU",
+    "formation": "3-5-2",
+    "spend": 100.0
+   },
+   "model_ep": 50.09,
+   "transfers": [],
+   "hit": 0,
+   "chip": null,
+   "points": 32,
+   "rank": 8317710,
+   "bank": 0.0,
+   "transfer_blocked": false,
+   "notes": "ACTUAL fielded team, corrected from FPL screenshot 2026-08-22. 3-5-2: Petrović(V); Senesi, Tarkowski, Maguire; Szoboszlai, Anderson, Enzo, Semenyo, Schade; Haaland(C), Thiago. Bench order: Dubravka, Calvert-Lewin, N.Williams, Van Hecke. Supersedes the earlier record, which wrongly had Verbruggen in goal, Thiaw instead of Maguire, and Verbruggen as vice. Maguire was the friend's recommendation and the recency-minutes fix independently supported it (19/38 season vs 10/12 recent). | GW1 RESULT: 32 pts vs 50 average (-18). Model prec@20 3.45 vs 4.26 backtest, Spearman 0.450 vs 0.70. Availability model held (1/20 zero-min picks). See season/gw01/POST-MORTEM.md for the three structural findings: 94 players invisible at 0.00 EP, DC thesis did not pay (high-pDC scored 3.57 vs low-pDC 4.00), pDC over-confident above 0.60.",
+   "points_on_bench": 4
+  },
+  {
+   "gw": 2,
+   "draft_used": "custom",
+   "status": "scored",
+   "confirmed_at": "2026-09-06T21:01:47+00:00",
+   "squad": null,
+   "model_ep": null,
+   "transfers": [],
+   "hit": 0,
+   "chip": null,
+   "points": 74,
+   "rank": 7567598,
+   "bank": null,
+   "transfer_blocked": false,
+   "notes": "Squad as entered NOT reconstructed - recorded retrospectively on 2026-09-06 for the score only. This was the pre-Calafiori 15 (Van Hecke in place of Calafiori). No model_ep recorded because the projection made at the time was not saved; treat GW2 as score-only in any accuracy figure.",
+   "points_on_bench": 11
+  },
+  {
+   "gw": 3,
+   "draft_used": "custom",
+   "status": "scored",
+   "confirmed_at": "2026-09-04T15:19:10+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Petrović|BOU",
+      "pos": "GK",
+      "team": "BOU",
+      "price": 4.5
+     },
+     {
+      "name": "Calafiori|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 5.6
+     },
+     {
+      "name": "Tarkowski|EVE",
+      "pos": "DEF",
+      "team": "EVE",
+      "price": 6.0
+     },
+     {
+      "name": "Maguire|MUN",
+      "pos": "DEF",
+      "team": "MUN",
+      "price": 5.0
+     },
+     {
+      "name": "Szoboszlai|LIV",
+      "pos": "MID",
+      "team": "LIV",
+      "price": 7.0
+     },
+     {
+      "name": "Schade|BRE",
+      "pos": "MID",
+      "team": "BRE",
+      "price": 6.0
+     },
+     {
+      "name": "Semenyo|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 8.5
+     },
+     {
+      "name": "Anderson|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 6.4
+     },
+     {
+      "name": "Calvert-Lewin|LEE",
+      "pos": "FWD",
+      "team": "LEE",
+      "price": 6.0
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.5
+     },
+     {
+      "name": "Thiago|BRE",
+      "pos": "FWD",
+      "team": "BRE",
+      "price": 8.0
+     }
+    ],
+    "bench": [
+     {
+      "name": "Dubravka|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.0
+     },
+     {
+      "name": "Tavernier|BOU",
+      "pos": "MID",
+      "team": "BOU",
+      "price": 6.0
+     },
+     {
+      "name": "N.Williams|NFO",
+      "pos": "DEF",
+      "team": "NFO",
+      "price": 5.0
+     },
+     {
+      "name": "Senesi|TOT",
+      "pos": "DEF",
+      "team": "TOT",
+      "price": 5.9
+     }
+    ],
+    "captain": "Haaland|MCI",
+    "vice": "Thiago|BRE",
+    "formation": "3-4-3",
+    "spend": null
+   },
+   "model_ep": 60.56,
+   "transfers": [
+    {
+     "out": "Van Hecke",
+     "in": "Calafiori"
+    }
+   ],
+   "hit": 0,
+   "chip": "3xc",
+   "points": 52,
+   "rank": 7294622,
+   "bank": null,
+   "transfer_blocked": false,
+   "notes": "Triple Captain on Haaland (MCI v COV H, FDR 2). Model EP 60.56 incl the TC and autosubs (~65 after the measured +7% top-end calibration); the chip is worth +6.64 over a normal captain. Haaland's distribution when starting is bimodal - 39% of starts return <=2, 24% return 10+ - so the outcome range is ~47 to ~80. XI left exactly as entered: the only candidate change (Tavernier for Calvert-Lewin) was +0.28 EP, inside model noise. Pre-deadline scan 15:17 UTC: zero flags on all 15, no news strings, no availability change since the prior pull. Late exodus on Senesi 31.2%, Anderson 23.5%, Tavernier 20.2% with no supporting news - read as churn toward hot assets. Dubravka is dead weight (P(start) 0.040, 0.37 EP): upgrade to Verbruggen/Leno for GBP0.5m when a transfer is spare.",
+   "points_on_bench": 17
+  },
+  {
+   "gw": 4,
+   "draft_used": "custom",
+   "status": "scored",
+   "confirmed_at": "2026-09-16T13:21:32+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Verbruggen|BHA",
+      "pos": "GK",
+      "team": "BHA",
+      "price": 4.5
+     },
+     {
+      "name": "Calafiori|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 5.7
+     },
+     {
+      "name": "De Cuyper|BHA",
+      "pos": "DEF",
+      "team": "BHA",
+      "price": 4.7
+     },
+     {
+      "name": "Richards|CRY",
+      "pos": "DEF",
+      "team": "CRY",
+      "price": 5.0
+     },
+     {
+      "name": "Szoboszlai|LIV",
+      "pos": "MID",
+      "team": "LIV",
+      "price": 7.0
+     },
+     {
+      "name": "Palmer|CHE"
+     },
+     {
+      "name": "Rogers|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 7.5
+     },
+     {
+      "name": "Groß|BHA",
+      "pos": "MID",
+      "team": "BHA",
+      "price": 5.5
+     },
+     {
+      "name": "Barry|EVE",
+      "pos": "FWD",
+      "team": "EVE",
+      "price": 5.6
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.5
+     },
+     {
+      "name": "João Pedro|CHE",
+      "pos": "FWD",
+      "team": "CHE",
+      "price": 7.7
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kinsky|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.5
+     },
+     {
+      "name": "King|FUL"
+     },
+     {
+      "name": "Konsa|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 4.4
+     },
+     {
+      "name": "Muharemović|LEE",
+      "pos": "DEF",
+      "team": "LEE",
+      "price": 5.0
+     }
+    ],
+    "captain": "Palmer|CHE",
+    "vice": "Haaland|MCI",
+    "formation": "3-4-3",
+    "spend": 98.6
+   },
+   "model_ep": 50.11,
+   "transfers": [],
+   "hit": 0,
+   "chip": "wildcard",
+   "points": 88,
+   "rank": 5078552,
+   "bank": null,
+   "transfer_blocked": false,
+   "notes": "WILDCARD played. Actual squad transcribed from the user's GW4 points screenshot 2026-09-16 and every player reconciled against api/event/4/live/: 88 = 83 raw XI + Palmer's 5 doubled. Captain PALMER not Haaland (Haaland was vice). All 11 played 90 mins, no autosubs. Clubs BHA 3 / CHE 3, both on the limit. Bench left 23 pts (Kinsky 7, King 3, Konsa 6, Muharemovic 7). Model predicted 50.11 for this XI and it returned 88 - a +38 miss, the largest of the season so far. Beat every squad the model or I proposed: best template 85, MODEL A 80, my E.Le Fee rec 80-81. RANK: the screenshot shows GW RANK 1,057,586 (recorded as gw_rank); OVERALL rank is not visible in that view and is still unknown. GW4 average was 69, so 88 is +19 on the week. BANK: unknown. £98.6m is the LIVE MARKET value of the 15, not what was paid, and sell price is purchase + half of profit - so 100.0 - 98.6 is NOT the bank. Do not infer it. Read it off /my-team once the browser route works.",
+   "gw_rank": 1057586,
+   "points_on_bench": 23
+  },
+  {
+   "gw": 5,
+   "draft_used": "custom",
+   "status": "scored",
+   "confirmed_at": "2026-10-01T16:57:08+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Horníček|NEW",
+      "pos": "GK",
+      "team": "NEW",
+      "price": 5.0
+     },
+     {
+      "name": "N.Williams|NFO",
+      "pos": "DEF",
+      "team": "NFO",
+      "price": 5.0
+     },
+     {
+      "name": "Muñoz|NFO",
+      "pos": "DEF",
+      "team": "NFO",
+      "price": 5.4
+     },
+     {
+      "name": "Muharemović|LEE",
+      "pos": "DEF",
+      "team": "LEE",
+      "price": 5.0
+     },
+     {
+      "name": "Hall|NEW",
+      "pos": "DEF",
+      "team": "NEW",
+      "price": 5.2
+     },
+     {
+      "name": "Gibbs-White|NFO",
+      "pos": "MID",
+      "team": "NFO",
+      "price": 8.0
+     },
+     {
+      "name": "B.Fernandes|MUN",
+      "pos": "MID",
+      "team": "MUN",
+      "price": 12.0
+     },
+     {
+      "name": "Rogers|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 7.7
+     },
+     {
+      "name": "Cherki|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 7.8
+     },
+     {
+      "name": "Barry|EVE",
+      "pos": "FWD",
+      "team": "EVE",
+      "price": 5.6
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.5
+     }
+    ],
+    "bench": [
+     {
+      "name": "Dubravka|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.0
+     },
+     {
+      "name": "Furlong|IPS",
+      "pos": "DEF",
+      "team": "IPS",
+      "price": 4.0
+     },
+     {
+      "name": "J.Angulo|SUN",
+      "pos": "FWD",
+      "team": "SUN",
+      "price": 4.5
+     },
+     {
+      "name": "Olusesi|TOT",
+      "pos": "MID",
+      "team": "TOT",
+      "price": 4.4
+     }
+    ],
+    "captain": "Haaland|MCI",
+    "vice": "B.Fernandes|MUN",
+    "formation": null,
+    "spend": null
+   },
+   "model_ep": 48.32,
+   "transfers": [],
+   "hit": 0,
+   "chip": "freehit",
+   "points": 58,
+   "rank": 4087676,
+   "bank": 1.2,
+   "transfer_blocked": false,
+   "notes": "FREE HIT. Squad pulled from api/entry/{entry_id}/event/5/picks/ on 2026-10-01, not reconstructed. Formation 4-4-2. Model h1 EP for this XI incl. captain = 48.32 vs actual 58 (+9.7). Beat all three model GW5 drafts (A 54, B 51, C 55) as named. Free hit means the squad REVERTS to the GW4 wildcard 15 for GW6.",
+   "points_on_bench": 0
+  },
+  {
+   "gw": 6,
+   "draft_used": "custom",
+   "status": "scored",
+   "confirmed_at": "2026-10-19T12:53:01+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Verbruggen|BHA",
+      "pos": "GK",
+      "team": "BHA",
+      "price": 4.5
+     },
+     {
+      "name": "Calafiori|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 5.8
+     },
+     {
+      "name": "De Cuyper|BHA",
+      "pos": "DEF",
+      "team": "BHA",
+      "price": 5.0
+     },
+     {
+      "name": "Konsa|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 4.6
+     },
+     {
+      "name": "King|FUL",
+      "pos": "MID",
+      "team": "FUL",
+      "price": 5.5
+     },
+     {
+      "name": "Palmer|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 9.7
+     },
+     {
+      "name": "Rogers|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 7.7
+     },
+     {
+      "name": "Groß|BHA",
+      "pos": "MID",
+      "team": "BHA",
+      "price": 5.8
+     },
+     {
+      "name": "Barry|EVE",
+      "pos": "FWD",
+      "team": "EVE",
+      "price": 5.7
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.6
+     },
+     {
+      "name": "João Pedro|CHE",
+      "pos": "FWD",
+      "team": "CHE",
+      "price": 7.7
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kinsky|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.5
+     },
+     {
+      "name": "Szoboszlai|LIV",
+      "pos": "MID",
+      "team": "LIV",
+      "price": 7.0
+     },
+     {
+      "name": "Richards|CRY",
+      "pos": "DEF",
+      "team": "CRY",
+      "price": 4.9
+     },
+     {
+      "name": "Muharemović|LEE",
+      "pos": "DEF",
+      "team": "LEE",
+      "price": 5.0
+     }
+    ],
+    "captain": "Palmer|CHE",
+    "vice": "Haaland|MCI",
+    "formation": null,
+    "spend": null
+   },
+   "model_ep": 44.3,
+   "transfers": [],
+   "hit": 0,
+   "chip": null,
+   "points": 94,
+   "rank": 1684354,
+   "bank": 1.2,
+   "transfer_blocked": false,
+   "notes": "Pulled from api/entry/{entry_id}/event/6/picks/ on 2026-10-11, no transfers. model_ep = gw6 h1 CSV for this XI incl captain, regenerated 2026-10-01 (not the deadline-day projection).",
+   "points_on_bench": 9
+  },
+  {
+   "gw": 7,
+   "draft_used": "custom",
+   "status": "confirmed",
+   "confirmed_at": "2026-10-19T12:53:01+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Verbruggen|BHA",
+      "pos": "GK",
+      "team": "BHA",
+      "price": 4.6
+     },
+     {
+      "name": "Calafiori|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 5.9
+     },
+     {
+      "name": "De Cuyper|BHA",
+      "pos": "DEF",
+      "team": "BHA",
+      "price": 5.1
+     },
+     {
+      "name": "Konsa|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 4.6
+     },
+     {
+      "name": "King|FUL",
+      "pos": "MID",
+      "team": "FUL",
+      "price": 5.6
+     },
+     {
+      "name": "Palmer|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 9.7
+     },
+     {
+      "name": "Rogers|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 7.9
+     },
+     {
+      "name": "Groß|BHA",
+      "pos": "MID",
+      "team": "BHA",
+      "price": 6.0
+     },
+     {
+      "name": "Cherki|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 7.9
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.6
+     },
+     {
+      "name": "João Pedro|CHE",
+      "pos": "FWD",
+      "team": "CHE",
+      "price": 7.8
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kinsky|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.5
+     },
+     {
+      "name": "Barry|EVE",
+      "pos": "FWD",
+      "team": "EVE",
+      "price": 5.7
+     },
+     {
+      "name": "Richards|CRY",
+      "pos": "DEF",
+      "team": "CRY",
+      "price": 4.9
+     },
+     {
+      "name": "Muharemović|LEE",
+      "pos": "DEF",
+      "team": "LEE",
+      "price": 5.0
+     }
+    ],
+    "captain": "Palmer|CHE",
+    "vice": "Haaland|MCI",
+    "formation": null,
+    "spend": null
+   },
+   "model_ep": 48.89,
+   "transfers": [
+    {
+     "out": "Szoboszlai",
+     "in": "Cherki"
+    }
+   ],
+   "hit": 0,
+   "chip": null,
+   "points": null,
+   "rank": null,
+   "bank": 0.2,
+   "transfer_blocked": false,
+   "notes": "Pulled from api/entry/{entry_id}/event/7/picks/ on 2026-10-19. USER FORGOT TO CAPTAIN HAALAND (13 pts) - Palmer stayed captain (2 pts). Cherki 0 minutes, no injury flag. model_ep = gw7 h1 CSV regenerated 2026-10-16 for this XI incl Palmer as captain."
+  },
+  {
+   "gw": 8,
+   "draft_used": "custom",
+   "status": "scored",
+   "confirmed_at": "2026-11-02T23:30:47+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Verbruggen|BHA",
+      "pos": "GK",
+      "team": "BHA",
+      "price": 4.6
+     },
+     {
+      "name": "Calafiori|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 6.0
+     },
+     {
+      "name": "Muharemović|LEE",
+      "pos": "DEF",
+      "team": "LEE",
+      "price": 5.0
+     },
+     {
+      "name": "Konsa|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 4.6
+     },
+     {
+      "name": "King|FUL",
+      "pos": "MID",
+      "team": "FUL",
+      "price": 5.6
+     },
+     {
+      "name": "Palmer|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 9.7
+     },
+     {
+      "name": "Rogers|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 7.9
+     },
+     {
+      "name": "Groß|BHA",
+      "pos": "MID",
+      "team": "BHA",
+      "price": 6.1
+     },
+     {
+      "name": "Cherki|MCI",
+      "pos": "MID",
+      "team": "MCI",
+      "price": 8.0
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.7
+     },
+     {
+      "name": "João Pedro|CHE",
+      "pos": "FWD",
+      "team": "CHE",
+      "price": 7.9
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kinsky|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.5
+     },
+     {
+      "name": "De Cuyper|BHA",
+      "pos": "DEF",
+      "team": "BHA",
+      "price": 5.2
+     },
+     {
+      "name": "Barry|EVE",
+      "pos": "FWD",
+      "team": "EVE",
+      "price": 5.7
+     },
+     {
+      "name": "Richards|CRY",
+      "pos": "DEF",
+      "team": "CRY",
+      "price": 4.9
+     }
+    ],
+    "captain": "João Pedro|CHE",
+    "vice": "Haaland|MCI",
+    "formation": null,
+    "spend": null
+   },
+   "model_ep": null,
+   "transfers": [],
+   "hit": 0,
+   "chip": null,
+   "points": 49,
+   "rank": 2045174,
+   "bank": 0.2,
+   "transfer_blocked": false,
+   "notes": "GW8, no transfers. Captain Joao Pedro played 0 min so vice Haaland auto-captained (8 pts x2).",
+   "points_on_bench": 14
+  },
+  {
+   "gw": 9,
+   "draft_used": "custom",
+   "status": "confirmed",
+   "confirmed_at": "2026-11-02T23:30:47+00:00",
+   "squad": {
+    "xi": [
+     {
+      "name": "Kinsky|TOT",
+      "pos": "GK",
+      "team": "TOT",
+      "price": 4.5
+     },
+     {
+      "name": "Silva|BOU",
+      "pos": "DEF",
+      "team": "BOU",
+      "price": 5.0
+     },
+     {
+      "name": "Muharemović|LEE",
+      "pos": "DEF",
+      "team": "LEE",
+      "price": 5.0
+     },
+     {
+      "name": "Konsa|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 4.6
+     },
+     {
+      "name": "Palmer|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 9.7
+     },
+     {
+      "name": "Rogers|CHE",
+      "pos": "MID",
+      "team": "CHE",
+      "price": 7.9
+     },
+     {
+      "name": "Groß|BHA",
+      "pos": "MID",
+      "team": "BHA",
+      "price": 6.1
+     },
+     {
+      "name": "Manzambi|AVL",
+      "pos": "MID",
+      "team": "AVL",
+      "price": 6.0
+     },
+     {
+      "name": "Barry|EVE",
+      "pos": "FWD",
+      "team": "EVE",
+      "price": 5.7
+     },
+     {
+      "name": "Haaland|MCI",
+      "pos": "FWD",
+      "team": "MCI",
+      "price": 15.7
+     },
+     {
+      "name": "N.Jackson|AVL",
+      "pos": "FWD",
+      "team": "AVL",
+      "price": 6.6
+     }
+    ],
+    "bench": [
+     {
+      "name": "Verbruggen|BHA",
+      "pos": "GK",
+      "team": "BHA",
+      "price": 4.6
+     },
+     {
+      "name": "De Cuyper|BHA",
+      "pos": "DEF",
+      "team": "BHA",
+      "price": 5.2
+     },
+     {
+      "name": "King|FUL",
+      "pos": "MID",
+      "team": "FUL",
+      "price": 5.6
+     },
+     {
+      "name": "Calafiori|ARS",
+      "pos": "DEF",
+      "team": "ARS",
+      "price": 6.0
+     }
+    ],
+    "captain": "Haaland|MCI",
+    "vice": "N.Jackson|AVL",
+    "formation": null,
+    "spend": null
+   },
+   "model_ep": null,
+   "transfers": [
+    {
+     "out": "Cherki",
+     "in": "Manzambi"
+    },
+    {
+     "out": "Joao Pedro",
+     "in": "N.Jackson"
+    },
+    {
+     "out": "Richards",
+     "in": "Silva"
+    }
+   ],
+   "hit": 0,
+   "chip": null,
+   "points": null,
+   "rank": null,
+   "bank": 3.0,
+   "transfer_blocked": false,
+   "notes": "GW9 (provisional, GW not finished at time of entry). Transfers inferred from picks diff vs GW8, not from the transfers endpoint. Left 28 pts on bench."
+  }
+ ],
+ "entry_id": null
+}

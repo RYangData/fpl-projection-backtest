@@ -1,0 +1,138 @@
+cvar_validate — scenarios=2500  quick=False
+
+==============================================================================
+F1  BACKTEST — structural EP (non-target inputs only) vs realised total_points
+==============================================================================
+  cohort                                          n     rho    RMSE    MAE
+  PRIMARY: >=900 min & status='a' (orch cohort)  239  0.9160    17.1   13.5
+  >=900 min, any status                         267  0.9219    16.5   12.9
+  >=450 min, any status                         311  0.9451    15.8   12.2
+
+  reference points (same n=239 cohort):
+    orchestrator benchmark (stated)        rho=0.8990
+    ppg x 90s  [TARGET-LEAKY ceiling]      rho=0.9558
+    bps alone  [TARGET-LEAKY]              rho=0.9390
+    ict_index alone (clean)                rho=0.8243
+
+  GENUINE OUT-OF-SAMPLE SPLITS (model has exactly 1 fitted param: scale k)
+  split                                         n_te     rho    RMSE
+  random 50/50 holdout                           134  0.9297    16.4
+  fit LOW-min (450-1500) -> test HIGH-min (>=1500)   196  0.8505    20.2
+  fit 10 clubs -> test held-out 10 clubs         104  0.9213    15.7
+
+  HARDEST TEST — predict POINTS-PER-90 (minutes tautology removed):
+    pts/90, >=900 min: n= 267 rho=0.5944 RMSE=0.71 pts/90 (mean actual 4.24)
+    pts/90, >=1500 min: n= 196 rho=0.6200 RMSE=0.68 pts/90 (mean actual 4.25)
+
+  BY POSITION (>=900 min, status a):
+    GK n= 18 rho=0.8130 RMSE=10.4
+    DEF n= 88 rho=0.9090 RMSE=16.6
+    MID n=111 rho=0.9223 RMSE=16.2
+    FWD n= 22 rho=0.9653 RMSE=13.4
+
+==============================================================================
+F5  K_SEASON SWEEP — is 'cross-position beats same-position' robust?
+==============================================================================
+  K = Gamma shape of the shared club latent factor.
+  LOW K = fat club factor (strong teammate correlation).
+  HIGH K -> infinity = club factor degenerates to 1 => approaches independence.
+  K=20 is therefore the ADVERSARIAL case for my claim.
+
+     Kclub    DEFx3 corr  D/M/F corr  DEFx3 sd  D/M/F sd  DEFx3 CV20  D/M/F CV20   dCV20   verdict
+     2NEW         +0.415      +0.322      33.9      33.6        41.7        47.7  +0.080  cross OK
+     2TOT         +0.573      +0.248      32.6      23.8        39.1        40.3  +0.128  cross OK
+     2MCI         +0.500      +0.325      30.7      32.0        43.6        47.3  +0.070  cross OK
+     2CRY         +0.546      +0.185      30.3      26.2        40.5        43.3  +0.098  cross OK
+
+     5NEW         +0.332      +0.183      28.2      26.4        44.6        51.3  +0.070  cross OK
+     5TOT         +0.477      +0.162      27.5      20.4        42.5        41.6  +0.091  cross OK
+     5MCI         +0.403      +0.165      24.9      24.8        47.4        51.8  +0.054  cross OK
+     5CRY         +0.456      +0.085      26.0      21.8        42.7        45.4  +0.077  cross OK
+
+    10NEW         +0.264      +0.093      25.9      23.3        46.3        54.7  +0.069  cross OK
+    10TOT         +0.415      +0.098      24.9      17.7        45.1        43.4  +0.075  cross OK
+    10MCI         +0.368      +0.098      23.4      22.0        47.3        53.3  +0.058  cross OK
+    10CRY         +0.407      +0.046      23.1      20.2        44.6        47.0  +0.061  cross OK
+
+    20NEW         +0.237      +0.061      24.3      22.0        46.2        55.4  +0.076  cross OK
+    20TOT         +0.379      +0.060      23.5      17.1        45.0        43.3  +0.066  cross OK
+    20MCI         +0.336      +0.062      22.2      20.8        48.4        54.5  +0.057  cross OK
+    20CRY         +0.366      +0.018      22.2      18.7        44.7        46.8  +0.058  cross OK
+
+  --- VERDICT PER K (dCV20/mean = normalised floor advantage of cross-position) ---
+     K    clubs where cross wins   mean DEFx3 corr   mean D/M/F corr   mean dCV20/mean
+     2                       4/4            +0.508            +0.270           +0.0940
+     5                       4/4            +0.417            +0.149           +0.0731
+    10                       4/4            +0.363            +0.084           +0.0658
+    20                       4/4            +0.329            +0.050           +0.0643
+
+  CONCLUSION: cross-position advantage holds at EVERY K tested: True
+  Mechanism check: same-position correlation must FALL as K rises (weaker
+  club factor). It does — so the effect is the club factor, as claimed.
+
+==============================================================================
+F3  DEFENSIVE-CONTRIBUTION SENSITIVITY — DC worth 0 / 1 / 2 pts per match
+==============================================================================
+  DC=0: mean  351.3  sd  44.9  CVaR20  292.1  p90  413  | high-DC CBs in squad: 0/5
+  DC=1: mean  360.6  sd  43.8  CVaR20  302.8  p90  418  | high-DC CBs in squad: 0/5
+  DC=2: mean  382.9  sd  47.0  CVaR20  320.7  p90  444  | high-DC CBs in squad: 1/5
+
+  DC=0 vs DC=2: 4/15 players differ
+    only in DC=0: A.Becker(LIV,GK), Dubravka(TOT,GK), Evanilson(BOU,FWD), Muñoz(CRY,DEF)
+    only in DC=2 : Calvert-Lewin(LEE,FWD), Leno(FUL,GK), Martinez(AVL,GK), Van den Berg(BRE,DEF)
+  DC=1 vs DC=2: 4/15 players differ
+    only in DC=1: Roefs(SUN,GK), Sessegnon(FUL,DEF), Thiago(BRE,FWD), Van Hecke(TOT,DEF)
+    only in DC=2 : Gyökeres(ARS,FWD), Leno(FUL,GK), N.Williams(NFO,DEF), Van den Berg(BRE,DEF)
+
+  Interpretation: if the squad is stable across DC in {0,1,2}, the DC proxy
+  uncertainty is NOT decision-relevant and the recommendation is safe.
+
+==============================================================================
+F4  SEARCH RELIABILITY — 24 independent SA restarts
+==============================================================================
+  SA only (raw)              n=24  best 322.1  mean 320.8  sd 1.91  worst 313.9  range 8.3  p50 321.7
+  SA + both polish passes    n=24  best 321.4  mean 319.5  sd 1.87  worst 312.5  range 8.9  p50 320.2
+  restarts within 1.0 pt of best: 9/24
+  restarts within 3.0 pt of best: 18/24
+  (469s)
+
+  Interpretation: raw-SA spread is the 'luck' component; if the polish passes
+  collapse the spread, the reported squad is reproducible, not a lucky seed.
+
+==============================================================================
+RECOURSE — does the weekly free transfer make static CVaR over-insure?
+==============================================================================
+  Model: after GW3 the manager may repair the n worst-underperforming XI
+  players, replacing their GW4-6 output with position replacement level.
+  (deliberately conservative: repair is to MEDIAN, not to the best player)
+
+  squad                       transfers    mean     sd   CVaR20    p90
+  CVaR20-optimal squad                0   381.7   44.7    322.2    442
+  CVaR20-optimal squad                1   387.3   44.2    328.8    445
+  CVaR20-optimal squad                2   389.7   43.6    332.1    447
+  CVaR20-optimal squad                3   390.6   43.2    333.6    447
+
+  mean-EP-optimal squad               0   386.3   50.1    320.1    453
+  mean-EP-optimal squad               1   391.7   49.3    326.7    457
+  mean-EP-optimal squad               2   394.0   48.6    330.2    459
+  mean-EP-optimal squad               3   394.9   48.2    331.9    459
+
+  --- RISK PREMIUM DECAY ---
+   transfers   CVaR20 edge of CVaR squad   mean cost  pts mean paid / pt floor
+           0                        +2.1        +4.6                      2.22
+           1                        +2.0        +4.4                      2.16
+           2                        +1.9        +4.3                      2.31
+           3                        +1.7        +4.3                      2.51
+
+  Floor advantage of risk-aversion: +2.1 with no recourse -> +1.7 with 3 repairs.
+  => recourse erodes 17% of the risk premium.
+
+  --- IMPLIED RISK AVERSION: sweep lambda in mean - lambda*sd ---
+    lambda    mean     sd   CVaR20    p90   #same as CVaR sq   #same as mean sq
+      0.00   385.9   50.3    319.2    452                 11                 12
+      0.25   386.3   50.1    320.1    453                 11                 15
+      0.50   386.3   50.1    320.1    453                 11                 15
+      0.75   385.9   50.3    319.2    452                 11                 12
+      1.00   386.5   49.8    320.2    452                 10                 12
+
+total 801s

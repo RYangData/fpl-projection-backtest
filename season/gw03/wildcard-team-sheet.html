@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPL &mdash; Wildcard Hypothesis (GW3)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ background:#0b1220;color:#e6edf5;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:23px;letter-spacing:-.2px}
+.sub{color:#7d9ec4;margin:4px 0 18px;font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.bar div{background:#14243c;border:1px solid #22375a;border-radius:8px;padding:7px 13px;font-size:12px}
+.bar b{color:#4ade80}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#14243c;border:1px solid #22375a;color:#a9c4e0;border-radius:8px 8px 0 0;
+ padding:9px 15px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1d3557;color:#fff;border-color:#3b6ea5}
+.tab .m{display:block;font-size:11px;font-weight:400;color:#7d9ec4;margin-top:2px}
+.tab.on .m{color:#bcd6ee}
+.panel{display:none}.panel.on{display:block}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px;font-size:12px}
+.meta span{background:#0f1c30;border:1px solid #1e3352;border-radius:6px;padding:5px 11px}
+.pitch{background:linear-gradient(#123021,#0d2318);border:1px solid #1d4230;
+ border-radius:12px;padding:22px 14px;margin-bottom:18px}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.row:last-child{margin-bottom:0}
+.card{background:#101d33;border:1px solid #25406a;border-radius:9px;padding:9px;
+ width:132px;position:relative;text-align:center}
+.card.c{border-color:#4ade80;box-shadow:0 0 0 1px #4ade80 inset}
+.card.v{border-color:#facc15}
+.nm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:11px;color:#8fb0d0;margin-top:1px}
+.st{font-size:11px;color:#cfe0f2;margin-top:5px}
+.st b{color:#4ade80}
+.dc{font-size:10px;color:#f0abfc;margin-top:2px}
+.badge{position:absolute;top:-7px;right:-6px;width:22px;height:22px;border-radius:50%;
+ font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.badge.c{background:#4ade80;color:#08131f}.badge.v{background:#facc15;color:#08131f}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:#7d9ec4;margin:16px 0 9px}
+.bench{display:flex;gap:10px;flex-wrap:wrap}
+.bench .card{background:#0d1729;border-color:#1e3352;width:124px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.why th{text-align:left;color:#7d9ec4;font-size:11px;text-transform:uppercase;
+ letter-spacing:.6px;padding:6px 9px;border-bottom:1px solid #22375a}
+table.why td{padding:9px;border-bottom:1px solid #16273f;vertical-align:top}
+table.why td.num{text-align:right;font-variant-numeric:tabular-nums;color:#cfe0f2;width:52px}
+table.why td.rs{color:#b8cde4;line-height:1.55}
+table.why td.rs b{color:#4ade80}
+table.why .warn{color:#fbbf24}
+table.why .pp{display:block;font-size:11px;color:#7d9ec4;font-weight:400;margin-top:2px}
+.caveat{background:#241a10;border:1px solid #5c4420;border-left:3px solid #fbbf24;
+ border-radius:0 9px 9px 0;padding:13px 16px;margin-bottom:18px;font-size:12.5px;
+ line-height:1.65;color:#f0dfc0}
+.caveat b{color:#fcd34d}
+.caveat code{background:#3a2c14;padding:1px 5px;border-radius:4px;font-size:11.5px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid #1a2c47}
+th{color:#7d9ec4;font-weight:600;font-size:11px;text-transform:uppercase}
+.ok{color:#4ade80;font-weight:700}.bad{color:#f87171;font-weight:700}
+.note{background:#131f36;border-left:3px solid #3b6ea5;padding:11px 14px;border-radius:0 7px 7px 0;
+ font-size:12px;color:#b9d0e6;margin-top:16px}
+.note b{color:#e6edf5}
+a{color:#7dd3fc}
+</style></head><body><div class="wrap">
+<h1>Wildcard hypothesis &mdash; GW3</h1>
+<div class="sub">Projections: <code>bw_projections_gw3_h3.csv</code>, 3-gameweek horizon, 582 players.
+Built after the zero-minute P(start) cap fix. Hypothetical &mdash; nothing played.</div>
+
+<div class="bar">
+<div>XI EP <b>44.59</b>/gw</div><div>squad <b>&pound;99.8m</b></div>
+<div>transfers <b>9</b></div><div>legality <b>all pass</b></div>
+<div>flagged players <b>none</b></div><div>zero-minute players <b>none</b></div>
+</div>
+
+<div class="caveat"><b>Your brief was &ldquo;maximise starting players, cheap bench&rdquo;. Measured: it makes almost no difference &mdash; and the model was already doing it.</b><br>
+Setting the bench&rsquo;s weight in the objective to <b>zero</b> (i.e. &ldquo;I do not care about the bench at all&rdquo;)
+moves the XI from <b>44.54</b> to <b>44.59</b> EP/gw and the bench spend from &pound;19.3m to &pound;18.8m.
+That is <b>+0.05 points a week</b> &mdash; noise.<br><br>
+The reason is the price/return curve is flat at the top. Best available EP/gw by price band:
+<code>&pound;4.0&ndash;4.6m &rarr; 3.57</code> &nbsp;<code>&pound;4.7&ndash;5.5m &rarr; 3.85</code> &nbsp;<code>&pound;5.6&ndash;7.0m &rarr; 4.21</code>
+&nbsp;<code>&pound;7.1&ndash;9.0m &rarr; 4.32</code> &nbsp;<code>&pound;9.1&ndash;16m &rarr; 5.13</code>.
+Going from a &pound;4.4m defender to a &pound;8.0m one buys <b>0.75 EP/gw for &pound;3.6m</b>. There is nothing
+worth upgrading into, so freed bench money has nowhere good to go. Draft A below is your brief; it wins by nothing.
+</div>
+
+<div class="tabs"><div class="tab on" data-t="top_heavy">A &mdash; Top-heavy (your brief)<span class="m">XI 44.59/gw &middot; bench &pound;18.8m</span></div><div class="tab" data-t="balanced">B &mdash; Balanced (model default)<span class="m">XI 44.54/gw &middot; bench &pound;19.3m</span></div></div><div class="panel on" id="p-top_heavy"><div class="meta"><span>3-5-2</span><span>squad &pound;99.8m</span><span>XI EP <b style="color:#4ade80">44.59</b>/gw</span><span>XI spend &pound;81.0m</span><span>bench &pound;18.8m</span><span>keep 6/15 &middot; 9 transfers</span><span>max club 3</span></div><div class="pitch"><div class="row"><div class="card"><div class="nm">Lammens</div><div class="tm">MUN &middot; GK &middot; &pound;5.0m</div><div class="st"><b>3.29</b> EP/gw</div><div class="dc">P(start) 0.87 &middot; 14% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 3 pts &middot; <span style="color:#fbbf24">buy</span></div></div></div><div class="row"><div class="card"><div class="nm">Gabriel</div><div class="tm">ARS &middot; DEF &middot; &pound;8.0m</div><div class="st"><b>4.32</b> EP/gw</div><div class="dc">P(start) 0.85 &middot; 27% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 13 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Senesi</div><div class="tm">TOT &middot; DEF &middot; &pound;6.0m</div><div class="st"><b>4.21</b> EP/gw</div><div class="dc">P(start) 0.88 &middot; 6% own</div><div class="dc" style="color:#8fb0d0">90/0 mins &middot; 3 pts &middot; <span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">Van Hecke</div><div class="tm">TOT &middot; DEF &middot; &pound;5.0m</div><div class="st"><b>3.74</b> EP/gw</div><div class="dc">P(start) 0.87 &middot; 8% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 2 pts &middot; <span style="color:#4ade80">keep</span></div></div></div><div class="row"><div class="card v"><div class="badge v">V</div><div class="nm">B.Fernandes</div><div class="tm">MUN &middot; MID &middot; &pound;12.0m</div><div class="st"><b>4.84</b> EP/gw</div><div class="dc">P(start) 0.87 &middot; 48% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 25 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Ndiaye</div><div class="tm">EVE &middot; MID &middot; &pound;6.0m</div><div class="st"><b>3.91</b> EP/gw</div><div class="dc">P(start) 0.86 &middot; 14% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 13 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Damsgaard</div><div class="tm">BRE &middot; MID &middot; &pound;5.5m</div><div class="st"><b>3.85</b> EP/gw</div><div class="dc">P(start) 0.83 &middot; 0% own</div><div class="dc" style="color:#8fb0d0">14/68 mins &middot; 4 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Tavernier</div><div class="tm">BOU &middot; MID &middot; &pound;6.0m</div><div class="st"><b>3.81</b> EP/gw</div><div class="dc">P(start) 0.85 &middot; 2% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 11 pts &middot; <span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">Schade</div><div class="tm">BRE &middot; MID &middot; &pound;6.0m</div><div class="st"><b>3.81</b> EP/gw</div><div class="dc">P(start) 0.85 &middot; 4% own</div><div class="dc" style="color:#8fb0d0">90/87 mins &middot; 13 pts &middot; <span style="color:#4ade80">keep</span></div></div></div><div class="row"><div class="card c"><div class="badge c">C</div><div class="nm">Haaland</div><div class="tm">MCI &middot; FWD &middot; &pound;15.5m</div><div class="st"><b>5.13</b> EP/gw</div><div class="dc">P(start) 0.82 &middot; 70% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 15 pts &middot; <span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">Calvert-Lewin</div><div class="tm">LEE &middot; FWD &middot; &pound;6.0m</div><div class="st"><b>3.68</b> EP/gw</div><div class="dc">P(start) 0.85 &middot; 27% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 9 pts &middot; <span style="color:#4ade80">keep</span></div></div></div></div><h3>Bench (in order)</h3><div class="bench"><div class="card"><div class="nm">Konsa</div><div class="tm">ARS &middot; DEF &middot; &pound;4.4m</div><div class="st"><b>3.57</b> EP/gw</div><div class="dc">P(start) 0.83 &middot; 10% own</div><div class="dc" style="color:#8fb0d0">0/11 mins &middot; 1 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Shaw</div><div class="tm">MUN &middot; DEF &middot; &pound;4.5m</div><div class="st"><b>3.29</b> EP/gw</div><div class="dc">P(start) 0.88 &middot; 17% own</div><div class="dc" style="color:#8fb0d0">90/72 mins &middot; 3 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Beto</div><div class="tm">EVE &middot; FWD &middot; &pound;5.4m</div><div class="st"><b>3.19</b> EP/gw</div><div class="dc">P(start) 0.72 &middot; 2% own</div><div class="dc" style="color:#8fb0d0">11/20 mins &middot; 2 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Leno</div><div class="tm">FUL &middot; GK &middot; &pound;4.5m</div><div class="st"><b>3.11</b> EP/gw</div><div class="dc">P(start) 0.90 &middot; 3% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 5 pts &middot; <span style="color:#fbbf24">buy</span></div></div></div></div><div class="panel" id="p-balanced"><div class="meta"><span>3-5-2</span><span>squad &pound;99.8m</span><span>XI EP <b style="color:#4ade80">44.54</b>/gw</span><span>XI spend &pound;80.5m</span><span>bench &pound;19.3m</span><span>keep 5/15 &middot; 10 transfers</span><span>max club 2</span></div><div class="pitch"><div class="row"><div class="card"><div class="nm">Lammens</div><div class="tm">MUN &middot; GK &middot; &pound;5.0m</div><div class="st"><b>3.29</b> EP/gw</div><div class="dc">P(start) 0.87 &middot; 14% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 3 pts &middot; <span style="color:#fbbf24">buy</span></div></div></div><div class="row"><div class="card"><div class="nm">Gabriel</div><div class="tm">ARS &middot; DEF &middot; &pound;8.0m</div><div class="st"><b>4.32</b> EP/gw</div><div class="dc">P(start) 0.85 &middot; 27% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 13 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Senesi</div><div class="tm">TOT &middot; DEF &middot; &pound;6.0m</div><div class="st"><b>4.21</b> EP/gw</div><div class="dc">P(start) 0.88 &middot; 6% own</div><div class="dc" style="color:#8fb0d0">90/0 mins &middot; 3 pts &middot; <span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">Van Hecke</div><div class="tm">TOT &middot; DEF &middot; &pound;5.0m</div><div class="st"><b>3.74</b> EP/gw</div><div class="dc">P(start) 0.87 &middot; 8% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 2 pts &middot; <span style="color:#4ade80">keep</span></div></div></div><div class="row"><div class="card v"><div class="badge v">V</div><div class="nm">B.Fernandes</div><div class="tm">MUN &middot; MID &middot; &pound;12.0m</div><div class="st"><b>4.84</b> EP/gw</div><div class="dc">P(start) 0.87 &middot; 48% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 25 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Ndiaye</div><div class="tm">EVE &middot; MID &middot; &pound;6.0m</div><div class="st"><b>3.91</b> EP/gw</div><div class="dc">P(start) 0.86 &middot; 14% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 13 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Damsgaard</div><div class="tm">BRE &middot; MID &middot; &pound;5.5m</div><div class="st"><b>3.85</b> EP/gw</div><div class="dc">P(start) 0.83 &middot; 0% own</div><div class="dc" style="color:#8fb0d0">14/68 mins &middot; 4 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Tavernier</div><div class="tm">BOU &middot; MID &middot; &pound;6.0m</div><div class="st"><b>3.81</b> EP/gw</div><div class="dc">P(start) 0.85 &middot; 2% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 11 pts &middot; <span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">Groß</div><div class="tm">BHA &middot; MID &middot; &pound;5.5m</div><div class="st"><b>3.76</b> EP/gw</div><div class="dc">P(start) 0.86 &middot; 14% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 15 pts &middot; <span style="color:#fbbf24">buy</span></div></div></div><div class="row"><div class="card c"><div class="badge c">C</div><div class="nm">Haaland</div><div class="tm">MCI &middot; FWD &middot; &pound;15.5m</div><div class="st"><b>5.13</b> EP/gw</div><div class="dc">P(start) 0.82 &middot; 70% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 15 pts &middot; <span style="color:#4ade80">keep</span></div></div><div class="card"><div class="nm">Calvert-Lewin</div><div class="tm">LEE &middot; FWD &middot; &pound;6.0m</div><div class="st"><b>3.68</b> EP/gw</div><div class="dc">P(start) 0.85 &middot; 27% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 9 pts &middot; <span style="color:#4ade80">keep</span></div></div></div></div><h3>Bench (in order)</h3><div class="bench"><div class="card"><div class="nm">Thiaw</div><div class="tm">NEW &middot; DEF &middot; &pound;5.0m</div><div class="st"><b>3.67</b> EP/gw</div><div class="dc">P(start) 0.86 &middot; 2% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 9 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Konsa</div><div class="tm">ARS &middot; DEF &middot; &pound;4.4m</div><div class="st"><b>3.57</b> EP/gw</div><div class="dc">P(start) 0.83 &middot; 10% own</div><div class="dc" style="color:#8fb0d0">0/11 mins &middot; 1 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Beto</div><div class="tm">EVE &middot; FWD &middot; &pound;5.4m</div><div class="st"><b>3.19</b> EP/gw</div><div class="dc">P(start) 0.72 &middot; 2% own</div><div class="dc" style="color:#8fb0d0">11/20 mins &middot; 2 pts &middot; <span style="color:#fbbf24">buy</span></div></div><div class="card"><div class="nm">Verbruggen</div><div class="tm">BHA &middot; GK &middot; &pound;4.5m</div><div class="st"><b>3.12</b> EP/gw</div><div class="dc">P(start) 0.90 &middot; 22% own</div><div class="dc" style="color:#8fb0d0">90/90 mins &middot; 6 pts &middot; <span style="color:#fbbf24">buy</span></div></div></div></div>
+
+<div class="note"><b>What this fixes vs. my last attempt.</b> The earlier version of this squad contained four
+players with <b>zero minutes all season</b> (Borges Rodrigues, Struijk, Welbeck, Darlow) reading P(start) &asymp; 0.86.
+Cause: the fitted logistic&rsquo;s features come from the <i>history</i> axis and cannot see the current season,
+so last season&rsquo;s regulars still scored like starters. Measured truth on 2025-26:
+P(start | zero minutes across N gameweeks) = <b>0.018</b> (N=1), <b>0.014</b> (N=2), <b>0.021</b> (N=3),
+<b>0.006</b> (N=4), <b>0.003</b> (N=5) &mdash; against 0.733 for a player who did play. A hard cap is now applied
+in <code>core.p_start_fitted</code> after the season floor and before the availability multiplier;
+44 players are capped. Regression tests added; validation gate still passes at prec@20 <b>4.261</b>.</div>
+
+<div class="note"><b>Honest limits.</b> EP/gw differences under ~0.3 are inside the model&rsquo;s noise &mdash;
+conditional on a player starting, the model has little useful idea how many points they score
+(R&sup2; &asymp; 0.01 on a comparable ~180-player pool). Treat the ranking as signal and the exact ordering as arbitrary.
+A wildcard now also burns the chip; 9 transfers is a big commitment on a 3-gameweek horizon.</div>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  document.getElementById('p-'+t.dataset.t).classList.add('on');
+});
+</script></body></html>

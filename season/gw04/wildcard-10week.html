@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPL &mdash; 10-week wildcard (GW4-13)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ background:#0b1220;color:#e6edf5;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:23px;letter-spacing:-.2px}
+.sub{color:#7d9ec4;margin:4px 0 18px;font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.bar div{background:#14243c;border:1px solid #22375a;border-radius:8px;padding:7px 13px;font-size:12px}
+.bar b{color:#4ade80}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#14243c;border:1px solid #22375a;color:#a9c4e0;border-radius:8px 8px 0 0;
+ padding:9px 15px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1d3557;color:#fff;border-color:#3b6ea5}
+.tab .m{display:block;font-size:11px;font-weight:400;color:#7d9ec4;margin-top:2px}
+.tab.on .m{color:#bcd6ee}
+.panel{display:none}.panel.on{display:block}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px;font-size:12px}
+.meta span{background:#0f1c30;border:1px solid #1e3352;border-radius:6px;padding:5px 11px}
+.pitch{background:linear-gradient(#123021,#0d2318);border:1px solid #1d4230;
+ border-radius:12px;padding:22px 14px;margin-bottom:18px}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.row:last-child{margin-bottom:0}
+.card{background:#101d33;border:1px solid #25406a;border-radius:9px;padding:9px;
+ width:132px;position:relative;text-align:center}
+.card.c{border-color:#4ade80;box-shadow:0 0 0 1px #4ade80 inset}
+.card.v{border-color:#facc15}
+.nm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:11px;color:#8fb0d0;margin-top:1px}
+.st{font-size:11px;color:#cfe0f2;margin-top:5px}
+.st b{color:#4ade80}
+.dc{font-size:10px;color:#f0abfc;margin-top:2px}
+.badge{position:absolute;top:-7px;right:-6px;width:22px;height:22px;border-radius:50%;
+ font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.badge.c{background:#4ade80;color:#08131f}.badge.v{background:#facc15;color:#08131f}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:#7d9ec4;margin:16px 0 9px}
+.bench{display:flex;gap:10px;flex-wrap:wrap}
+.bench .card{background:#0d1729;border-color:#1e3352;width:124px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.why th{text-align:left;color:#7d9ec4;font-size:11px;text-transform:uppercase;
+ letter-spacing:.6px;padding:6px 9px;border-bottom:1px solid #22375a}
+table.why td{padding:9px;border-bottom:1px solid #16273f;vertical-align:top}
+table.why td.num{text-align:right;font-variant-numeric:tabular-nums;color:#cfe0f2;width:52px}
+table.why td.rs{color:#b8cde4;line-height:1.55}
+table.why td.rs b{color:#4ade80}
+table.why .warn{color:#fbbf24}
+table.why .pp{display:block;font-size:11px;color:#7d9ec4;font-weight:400;margin-top:2px}
+.caveat{background:#241a10;border:1px solid #5c4420;border-left:3px solid #fbbf24;
+ border-radius:0 9px 9px 0;padding:13px 16px;margin-bottom:18px;font-size:12.5px;
+ line-height:1.65;color:#f0dfc0}
+.caveat b{color:#fcd34d}
+.caveat code{background:#3a2c14;padding:1px 5px;border-radius:4px;font-size:11.5px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid #1a2c47}
+th{color:#7d9ec4;font-weight:600;font-size:11px;text-transform:uppercase}
+.ok{color:#4ade80;font-weight:700}.bad{color:#f87171;font-weight:700}
+.note{background:#131f36;border-left:3px solid #3b6ea5;padding:11px 14px;border-radius:0 7px 7px 0;
+ font-size:12px;color:#b9d0e6;margin-top:16px}
+.note b{color:#e6edf5}
+a{color:#7dd3fc}
+</style></head><body><div class="wrap">
+<h1>10-week wildcard plan &mdash; GW4 to GW13</h1>
+<div class="sub">Optimised for the sum of each week's best XI, with an <b>empirical, undamped</b>
+fixture adjustment. 11 review passes; each one is recorded below with what it changed.</div>
+
+<div class="bar"><div>squad <b>&pound;99.9m</b></div>
+<div>10-week total <b>493</b></div><div><b>49.32</b>/gw</div>
+<div>transfers <b>13</b></div><div>legality <b>all pass</b></div>
+<div>flagged <b>none</b></div></div>
+
+<div class="caveat"><b>Read this before you fire the chip.</b> The +0.55/gw edge this squad
+claims exists <b>only under my own fixture adjustment</b>. On the model's raw numbers it is
+<b>0.5 points WORSE</b> over ten weeks than a plain horizon-3 build. I backtested the underlying
+idea out-of-sample (adjustment fitted on 24-25, tested on 25-26): choosing the XI with the
+fixture adjustment scored <b>+0.45 pts/gw, 95% CI [&minus;0.65, +1.54]</b> &mdash; directionally
+right, magnitude matching the prediction, but <b>not statistically significant on one season</b>.
+<br><br>So this is a reasonable plan built on a real measured effect, not a proven edge. It needs
+<b>13 transfers</b>, which is most of a wildcard's value spent on a ~0.5 pts/gw expectation.</div>
+
+<h2>The squad</h2>
+<table class="why"><tr><th>player</th><th>team</th><th class="num">&pound;m</th>
+<th class="num">10wk</th><th class="num">/gw</th><th class="num">P(st)</th><th class="num">own</th>
+<th class="num">big5</th><th class="num">prom</th><th class="num">starts</th><th></th></tr><tr><td><b>Raya</b></td><td class='dim'>ARS GK</td><td class='num'>&pound;6.0</td><td class='num'>40.0</td><td class='num'>4.00</td><td class='num'>0.97</td><td class='num'>38.6%</td><td class='num bad'>2</td><td class='num ok'>1</td><td class='num ok'>10/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Verbruggen</b></td><td class='dim'>BHA GK</td><td class='num'>&pound;4.5</td><td class='num'>34.7</td><td class='num'>3.47</td><td class='num'>0.97</td><td class='num'>22.1%</td><td class='num bad'>3</td><td class='num ok'>2</td><td class='num bad'>0/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Gabriel</b></td><td class='dim'>ARS DEF</td><td class='num'>&pound;8.0</td><td class='num'>49.3</td><td class='num'>4.93</td><td class='num'>0.95</td><td class='num'>25.3%</td><td class='num bad'>2</td><td class='num ok'>1</td><td class='num ok'>10/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Van Hecke</b></td><td class='dim'>TOT DEF</td><td class='num'>&pound;4.9</td><td class='num'>45.5</td><td class='num'>4.55</td><td class='num'>0.96</td><td class='num'>7.1%</td><td class='num bad'>2</td><td class='num ok'>2</td><td class='num ok'>10/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>White</b></td><td class='dim'>ARS DEF</td><td class='num'>&pound;5.5</td><td class='num'>42.5</td><td class='num'>4.25</td><td class='num'>0.89</td><td class='num'>7.7%</td><td class='num bad'>2</td><td class='num ok'>1</td><td class='num ok'>8/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>De Cuyper</b></td><td class='dim'>BHA DEF</td><td class='num'>&pound;4.7</td><td class='num'>36.8</td><td class='num'>3.68</td><td class='num'>0.86</td><td class='num'>18.5%</td><td class='num bad'>3</td><td class='num ok'>2</td><td class='num warn'>7/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Mendy</b></td><td class='dim'>HUL DEF</td><td class='num'>&pound;4.0</td><td class='num'>30.6</td><td class='num'>3.06</td><td class='num'>0.88</td><td class='num'>6.2%</td><td class='num bad'>2</td><td class='num ok'>1</td><td class='num bad'>2/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Mbeumo</b></td><td class='dim'>MUN MID</td><td class='num'>&pound;7.9</td><td class='num'>46.3</td><td class='num'>4.63</td><td class='num'>0.91</td><td class='num'>26.2%</td><td class='num bad'>3</td><td class='num ok'>0</td><td class='num ok'>10/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Gibbs-White</b></td><td class='dim'>NFO MID</td><td class='num'>&pound;7.9</td><td class='num'>42.4</td><td class='num'>4.24</td><td class='num'>0.94</td><td class='num'>9.3%</td><td class='num bad'>3</td><td class='num ok'>3</td><td class='num ok'>8/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>E.Le Fée</b></td><td class='dim'>SUN MID</td><td class='num'>&pound;5.9</td><td class='num'>41.7</td><td class='num'>4.17</td><td class='num'>0.95</td><td class='num'>5.4%</td><td class='num bad'>4</td><td class='num ok'>1</td><td class='num ok'>8/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Tavernier</b></td><td class='dim'>BOU MID</td><td class='num'>&pound;6.0</td><td class='num'>41.4</td><td class='num'>4.14</td><td class='num'>0.95</td><td class='num'>2.8%</td><td class='num bad'>3</td><td class='num ok'>1</td><td class='num ok'>9/10</td><td><span style="color:#4ade80">keep</span></td></tr><tr><td><b>Ndiaye</b></td><td class='dim'>MCI MID</td><td class='num'>&pound;5.9</td><td class='num'>40.6</td><td class='num'>4.06</td><td class='num'>0.95</td><td class='num'>10.8%</td><td class='num bad'>3</td><td class='num ok'>1</td><td class='num ok'>8/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Haaland</b></td><td class='dim'>MCI FWD</td><td class='num'>&pound;15.5</td><td class='num'>53.7</td><td class='num'>5.37</td><td class='num'>0.94</td><td class='num'>71.2%</td><td class='num bad'>3</td><td class='num ok'>1</td><td class='num ok'>10/10</td><td><span style="color:#4ade80">keep</span></td></tr><tr><td><b>João Pedro</b></td><td class='dim'>CHE FWD</td><td class='num'>&pound;7.7</td><td class='num'>43.3</td><td class='num'>4.33</td><td class='num'>0.94</td><td class='num'>71.9%</td><td class='num bad'>1</td><td class='num ok'>1</td><td class='num ok'>10/10</td><td><span style="color:#fbbf24">buy</span></td></tr><tr><td><b>Awoniyi</b></td><td class='dim'>COV FWD</td><td class='num'>&pound;5.5</td><td class='num'>29.9</td><td class='num'>2.99</td><td class='num'>0.64</td><td class='num'>0.7%</td><td class='num bad'>0</td><td class='num ok'>1</td><td class='num bad'>0/10</td><td><span style="color:#fbbf24">buy</span></td></tr></table>
+<div class="note">big5 / prom = fixtures against Arsenal, Chelsea, Man Utd, Man City, Liverpool
+and against Coventry, Hull, Ipswich over the ten weeks. <b>starts</b> is how many of the ten
+weeks the optimiser fields him &mdash; anything under 10 is a rotation slot by design.</div>
+
+<h2>Week by week &mdash; who you bench, and why</h2>
+<table class="why"><tr><th>GW</th><th>shape</th><th class="num">XI EP</th>
+<th>benched</th></tr><tr><td><b>GW4</b></td><td class='dim'>4-4-2</td><td class='num'>49.1</td><td class='dim'>Mendy<span class="bad">!</span>, Awoniyi, E.Le Fée<span class="bad">!</span></td></tr><tr><td><b>GW5</b></td><td class='dim'>3-5-2</td><td class='num'>47.8</td><td class='dim'>Mendy, Awoniyi, De Cuyper<span class="bad">!</span></td></tr><tr><td><b>GW6</b></td><td class='dim'>5-3-2</td><td class='num'>49.9</td><td class='dim'>Awoniyi, Ndiaye<span class="bad">!</span>, Tavernier<span class="bad">!</span></td></tr><tr><td><b>GW7</b></td><td class='dim'>4-4-2</td><td class='num'>50.9</td><td class='dim'>Awoniyi, Mendy, Gibbs-White<span class="bad">!</span></td></tr><tr><td><b>GW8</b></td><td class='dim'>3-5-2</td><td class='num'>50.1</td><td class='dim'>De Cuyper<span class="bad">!</span>, Awoniyi, Mendy</td></tr><tr><td><b>GW9</b></td><td class='dim'>3-5-2</td><td class='num'>47.9</td><td class='dim'>White<span class="bad">!</span>, De Cuyper<span class="bad">!</span>, Awoniyi</td></tr><tr><td><b>GW10</b></td><td class='dim'>4-4-2</td><td class='num'>51.5</td><td class='dim'>Mendy<span class="bad">!</span>, Awoniyi, Gibbs-White<span class="bad">!</span></td></tr><tr><td><b>GW11</b></td><td class='dim'>3-5-2</td><td class='num'>48.8</td><td class='dim'>Mendy, Awoniyi, White</td></tr><tr><td><b>GW12</b></td><td class='dim'>4-4-2</td><td class='num'>48.0</td><td class='dim'>Ndiaye<span class="bad">!</span>, Awoniyi, Mendy</td></tr><tr><td><b>GW13</b></td><td class='dim'>4-4-2</td><td class='num'>49.1</td><td class='dim'>Mendy, Awoniyi<span class="ok">+</span>, E.Le Fée<span class="bad">!</span></td></tr></table>
+<div class="note"><span class="bad">!</span> that player faces a big-5 side that week &middot;
+<span class="ok">+</span> faces a promoted side. This is the rotation actually working: the
+benched name is usually the one with the hard fixture.</div>
+
+<h2>The 11 review passes</h2>
+<table class="why"><tr><th>pass</th><th>what it tested</th><th>result</th></tr>
+<tr><td>1</td><td>is a 10-gameweek horizon better than 3?</td><td>47.45 vs 46.82,
+CI [&minus;3.33,+4.60] &mdash; <b>unresolvable</b>. So quality uses horizon 3; fixtures use 10.</td></tr>
+<tr><td>2</td><td>do rotation pairs gain anything?</td><td>yes, +1.6 to +2.3/10wk, and genuinely
+anti-correlated (r = &minus;0.74)</td></tr>
+<tr><td>3</td><td>at MATCHED cost (a pair burns 2 slots)</td><td><b>break-even</b> &mdash; the naive
+test was flawed</td></tr>
+<tr><td>4</td><td>is the model's fixture swing too flat?</td><td><b>yes, badly.</b> DEF model spread
+&minus;0.16 vs real +1.20 &mdash; the model captures <b>~0%</b>, and for DEF the wrong sign.
+<code>FIXTURE_DAMPING=0.40</code> plus DC-rising-vs-strong-attacks cancel out</td></tr>
+<tr><td>5</td><td>build an undamped empirical adjustment</td><td>stable across seasons
+(DEF r=+0.31, MID r=+0.64); hardest opponents are exactly the big 5</td></tr>
+<tr><td>5b</td><td>re-test rotation with the signal restored</td><td><b>conclusion flips</b> &mdash;
+pairs now gain +2.5 to +4.6/10wk</td></tr>
+<tr><td>6</td><td>the squad had no Haaland and a &pound;5m idle keeper</td><td>forcing Haaland
+gained <b>+4.7</b> &mdash; a <b>search failure</b>, not a finding</td></tr>
+<tr><td>7</td><td>multi-start to escape the local optimum</td><td>Haaland seed best at 490.4</td></tr>
+<tr><td>8</td><td>what did the fixture work buy?</td><td>+2.7/10wk &mdash; <b>but a simpler build
+scored 493.1, beating my optimiser</b></td></tr>
+<tr><td>9</td><td>re-seed from the better squad</td><td><b>493.2</b> = 49.32/gw &mdash; final</td></tr>
+<tr><td>10</td><td>robustness: score it on RAW model EP</td><td><b>&minus;0.5 worse.</b> The whole
+gain is contingent on the adjustment</td></tr>
+<tr><td>11</td><td>backtest the rotation idea out-of-sample</td><td><b>+0.45 pts/gw,
+CI [&minus;0.65,+1.54]</b>, 11 weeks better / 9 worse &mdash; not significant</td></tr>
+</table>
+
+<h2>You already own 2</h2>
+<div class="note">Haaland, Tavernier &mdash; so this costs <b>13 transfers</b>.
+Against a ~0.5 pts/gw expectation over ten weeks, that is roughly <b>+5 points</b> total for the
+whole chip. <b>My honest read: this is not enough to justify a wildcard.</b> The single transfer
+Semenyo &rarr; Mbeumo is worth +0.71 EP/gw on its own, free.</div>
+</div></body></html>

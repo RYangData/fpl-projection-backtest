@@ -1,0 +1,292 @@
+{
+ "baselines": {
+  "zero": {
+   "n": 29757,
+   "mae": 1.1641966596095037,
+   "rmse": 2.621340346249367,
+   "spearman": null,
+   "pearson": null,
+   "prec@20": 0.5013157894736843,
+   "cal_slope": null,
+   "cal_intercept": null,
+   "mean_pred": 0.0,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 0.6045454545454546
+  },
+  "naive_last_gw": {
+   "n": 29757,
+   "mae": 1.1437980979265383,
+   "rmse": 2.575786131321314,
+   "spearman": 0.698770017606642,
+   "pearson": 0.40003122150291087,
+   "prec@20": 3.3776315789473683,
+   "cal_slope": 0.4004074590779239,
+   "cal_intercept": 0.696719508696285,
+   "mean_pred": 1.1478643680478542,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 3.409090909090909
+  },
+  "season_ppg": {
+   "n": 29757,
+   "mae": 1.4792505204681028,
+   "rmse": 2.2785447103890437,
+   "spearman": 0.5626280051705457,
+   "pearson": 0.42234151572093087,
+   "prec@20": 3.3131578947368423,
+   "cal_slope": 0.646675401635849,
+   "cal_intercept": 0.026023375382005387,
+   "mean_pred": 1.747877815409622,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 3.7363636363636363
+  },
+  "minutes_x_ppg (old null)": {
+   "n": 29757,
+   "mae": 1.0598970217671277,
+   "rmse": 2.126310622355295,
+   "spearman": 0.6135634774669857,
+   "pearson": 0.44773380557891274,
+   "prec@20": 3.805263157894737,
+   "cal_slope": 0.8352740062588849,
+   "cal_intercept": 0.3830790149046146,
+   "mean_pred": 0.9257488476519597,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 3.877272727272727
+  },
+  "form_last6": {
+   "n": 29757,
+   "mae": 1.4932458469155718,
+   "rmse": 2.3516388703439812,
+   "spearman": 0.5577059403583751,
+   "pearson": 0.4134649745969394,
+   "prec@20": 3.2078947368421056,
+   "cal_slope": 0.5645823008603439,
+   "cal_intercept": 0.15579169639765356,
+   "mean_pred": 1.7721796552071782,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 3.2363636363636363
+  },
+  "FPL own xP": {
+   "n": 29757,
+   "mae": 1.0700574654703094,
+   "rmse": 2.3722715865652426,
+   "spearman": 0.303512505970927,
+   "pearson": 0.3470900717310896,
+   "prec@20": 2.3460526315789476,
+   "cal_slope": 0.7398596070635555,
+   "cal_intercept": 0.9098597885948941,
+   "mean_pred": 0.3331350606579965,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 6.9772727272727275
+  }
+ },
+ "iterations": [
+  {
+   "version": "v0  baseline (as reviewed)",
+   "rationale": "the model as it stood before this review: starts/38 minutes, no clamps, linear bonus, saves as a linear rate, no cards",
+   "params": {
+    "use_recency": false
+   },
+   "n": 29757,
+   "mae": 1.2367488964120303,
+   "rmse": 2.2046860338701757,
+   "spearman": 0.5684401885174711,
+   "pearson": 0.41221589209424214,
+   "prec@20": 3.2986842105263157,
+   "cal_slope": 0.6570901983030756,
+   "cal_intercept": 0.3288175446613335,
+   "mean_pred": 1.259363510744985,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 3.5954545454545452,
+   "zero_min_rate": 0.22631578947368422
+  },
+  {
+   "version": "v1  recency minutes (0.70/12)",
+   "rationale": "the 2026-08-21 fix: blend trailing-12 start rate with the season rate. Validated here - the 0.70 weight is near-optimal (best blend was 0.50).",
+   "params": {
+    "use_recency": true
+   },
+   "n": 29757,
+   "mae": 1.1097523344773594,
+   "rmse": 2.069204063975755,
+   "spearman": 0.6342470846519253,
+   "pearson": 0.4867195887755712,
+   "prec@20": 3.7078947368421056,
+   "cal_slope": 0.8262612581681384,
+   "cal_intercept": 0.1848547488874952,
+   "mean_pred": 1.175751864414813,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 3.6681818181818184,
+   "zero_min_rate": 0.1368421052631579
+  },
+  {
+   "version": "v2  FITTED P(start) logistic",
+   "rationale": "replace starts/38 with a logistic fitted on 24-25 and validated on 25-26. Log-loss 0.2656 vs 0.4264 for the best blend. Targets the dominant defect: 22.6% of v0's top-20 picks played ZERO minutes vs 4.1% for FPL's own xP.",
+   "params": {
+    "fitted_start": true
+   },
+   "n": 29757,
+   "mae": 1.006794115157717,
+   "rmse": 1.9678245603862865,
+   "spearman": 0.7001573832130258,
+   "pearson": 0.5507583732531788,
+   "prec@20": 3.793421052631579,
+   "cal_slope": 0.9093477311931848,
+   "cal_intercept": 0.096569818970762,
+   "mean_pred": 1.1654102257572043,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.05,
+   "zero_min_rate": 0.08947368421052632
+  },
+  {
+   "version": "v3  clamp fixture multipliers",
+   "rationale": "the reflected opponent-attack term 1+(1-ratio) goes NEGATIVE once an opponent's xG exceeds twice league average, which silently corrupts the clean-sheet lambda. Clamp to sane ranges.",
+   "params": {
+    "clamp_fixture": true
+   },
+   "n": 29757,
+   "mae": 1.0064104525390352,
+   "rmse": 1.967463687400251,
+   "spearman": 0.7002132557402645,
+   "pearson": 0.5509008229897138,
+   "prec@20": 3.7644736842105258,
+   "cal_slope": 0.9107071264796676,
+   "cal_intercept": 0.09578069137442213,
+   "mean_pred": 1.164537139835008,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.077272727272727,
+   "zero_min_rate": 0.09210526315789473
+  },
+  {
+   "version": "v4  clean sheet requires 60 mins",
+   "rationale": "FPL only awards a clean sheet at 60+ minutes played. v0 credits it on starting alone, over-paying players who are routinely subbed on the hour.",
+   "params": {
+    "cs_needs_60": true
+   },
+   "n": 29757,
+   "mae": 1.0027461267114344,
+   "rmse": 1.965609790229173,
+   "spearman": 0.7007772277575218,
+   "pearson": 0.5516951063047046,
+   "prec@20": 3.823684210526316,
+   "cal_slope": 0.9170854825383324,
+   "cal_intercept": 0.09531050796559226,
+   "mean_pred": 1.1569504434527695,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.136363636363637,
+   "zero_min_rate": 0.08947368421052632
+  },
+  {
+   "version": "v5  saves as a floor, not a rate",
+   "rationale": "the rule is 1 point per THREE saves - a floor function. saves90/3 over-credits every keeper; E[floor(S/3)] under Poisson is the correct expectation.",
+   "params": {
+    "saves_floor": true
+   },
+   "n": 29757,
+   "mae": 0.9991218623357442,
+   "rmse": 1.964303666767606,
+   "spearman": 0.7006487593746279,
+   "pearson": 0.5520735533529183,
+   "prec@20": 3.888157894736842,
+   "cal_slope": 0.9256423624049885,
+   "cal_intercept": 0.09335282519076404,
+   "mean_pred": 1.1483702363403419,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.236363636363636,
+   "zero_min_rate": 0.09342105263157895
+  },
+  {
+   "version": "v6  card and own-goal deductions",
+   "rationale": "v0 models no negative points at all. Yellows alone are a real per-game cost and fall hardest on exactly the high-CBIT defenders the DC rule now rewards.",
+   "params": {
+    "cards": true
+   },
+   "n": 29757,
+   "mae": 0.9800342668414822,
+   "rmse": 1.9667591612851205,
+   "spearman": 0.6998704864009044,
+   "pearson": 0.5498331601142373,
+   "prec@20": 3.8894736842105258,
+   "cal_slope": 0.9644797408512724,
+   "cal_intercept": 0.10697670884081356,
+   "mean_pred": 1.0880023813723791,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.254545454545454,
+   "zero_min_rate": 0.09605263157894736
+  },
+  {
+   "version": "v7  per-position bonus coefficients",
+   "rationale": "one flat BPS->bonus coefficient cannot express a position-specific relationship, and FPL rebalanced BPS for 26/27. Fitted per position from real data.",
+   "params": {
+    "bonus_by_pos": "{'MID': 0.01847533951551181, 'DEF': 0.01563632309493283, 'FWD': 0.04044489383215369, 'GK': 0.016059620027290857}"
+   },
+   "n": 29757,
+   "mae": 0.9821044633594529,
+   "rmse": 1.9664664474348181,
+   "spearman": 0.7003122582773312,
+   "pearson": 0.5500342609060713,
+   "prec@20": 3.9210526315789473,
+   "cal_slope": 0.961951439431148,
+   "cal_intercept": 0.10774516975097059,
+   "mean_pred": 1.0900631268263679,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.263636363636364,
+   "zero_min_rate": 0.09342105263157895
+  },
+  {
+   "version": "v8  negative binomial DC tail",
+   "rationale": "defensive-action counts are overdispersed (variance > mean), so a Poisson tail misstates P(clearing the DC threshold). Fitted dispersion from real data.",
+   "params": {
+    "dc_negbin": true,
+    "dc_disp": "{'DEF': 8.31, 'MID': 7.84, 'FWD': 6.9}"
+   },
+   "n": 29757,
+   "mae": 0.9838414808060073,
+   "rmse": 1.9659850616405043,
+   "spearman": 0.7004898826644343,
+   "pearson": 0.5503110742995247,
+   "prec@20": 3.9118421052631582,
+   "cal_slope": 0.9582635162666303,
+   "cal_intercept": 0.10595205501739358,
+   "mean_pred": 1.0961294996884325,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.2318181818181815,
+   "zero_min_rate": 0.09210526315789473
+  },
+  {
+   "version": "v9  empirical-Bayes shrinkage",
+   "rationale": "per-90 rates from few minutes are noise. Shrink toward the positional mean by sample size so a player with 200 minutes is not ranked on a fluke.",
+   "params": {
+    "shrink": "(6.0, 6.0)"
+   },
+   "n": 29757,
+   "mae": 0.9574670415634999,
+   "rmse": 1.9673052474372208,
+   "spearman": 0.7002294439068367,
+   "pearson": 0.5513546339201493,
+   "prec@20": 3.9671052631578947,
+   "cal_slope": 1.022380682977927,
+   "cal_intercept": 0.10957281693475984,
+   "mean_pred": 1.0238457789408886,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.318181818181818,
+   "zero_min_rate": 0.08947368421052632
+  },
+  {
+   "version": "v10 final calibration",
+   "rationale": "regress actual on predicted and apply the fitted affine correction, so a projection of 6.0 means 6.0 realised points rather than merely ranking 6th.",
+   "params": {},
+   "n": 29757,
+   "mae": 0.9936997438571838,
+   "rmse": 1.9636077113448365,
+   "spearman": 0.7002294439068367,
+   "pearson": 0.5512459678405642,
+   "prec@20": 3.9671052631578947,
+   "cal_slope": 0.9730808661679416,
+   "cal_intercept": 0.07325494057761062,
+   "mean_pred": 1.1130400984658522,
+   "mean_act": 1.1563329636724131,
+   "prec20_live": 4.318181818181818,
+   "zero_min_rate": 0.08947368421052632
+  }
+ ]
+}

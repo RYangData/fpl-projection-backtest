@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GW2 — weekly routine</title><style>
+:root{--bg:#0b0e14;--card:#141821;--line:#242a36;--tx:#e8ebf0;--dim:#93a0b4;
+--good:#4ade80;--bad:#f87171;--warn:#fbbf24;--acc:#4c8dff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:40px 24px 100px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.5px}
+h2{font-size:20px;margin:44px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2 .when{font-size:12px;color:var(--dim);font-weight:400;letter-spacing:.4px;
+text-transform:uppercase;display:block;margin-top:5px}
+h3{font-size:15px;margin:22px 0 7px;color:#cdd5e2}
+.sub{color:var(--dim);margin:0 0 22px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:18px 21px;margin:15px 0}
+.dl{background:#1a1024;border:1px solid #4a2d63;border-left:3px solid #a855f7;
+border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.dl b{color:#e9d5ff}
+.step{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid #1c222d}
+.step:last-child{border-bottom:none}
+.step .n{flex:0 0 26px;height:26px;border-radius:50%;background:#1e2938;color:#8fb4e8;
+font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .b{flex:1}
+.step .t{font-weight:650;font-size:14px;margin-bottom:2px}
+.step .d{color:var(--dim);font-size:13px;line-height:1.6}
+code{background:#1a2029;padding:2px 6px;border-radius:4px;font-size:12.5px;
+font-family:ui-monospace,Menlo,monospace;color:#d6e4f7}
+.cmd{background:#0d1420;border:1px solid #1e2c44;border-left:3px solid var(--acc);
+border-radius:0 8px 8px 0;padding:10px 14px;margin:9px 0;
+font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#cfe3ff;
+overflow-x:auto;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td.num,th.num{text-align:right;font-family:ui-monospace,Menlo,monospace}
+tr:last-child td{border-bottom:none}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}.dim{color:var(--dim)}
+blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--warn);
+background:#1c1a12;color:#f0e2c2;border-radius:0 9px 9px 0;font-size:13.5px}
+blockquote.b{border-color:var(--bad);background:#1d1414;color:#f2d5d3}
+blockquote.ok{border-color:var(--good);background:#101d15;color:#cdeed8}
+ul{padding-left:20px;margin:7px 0}li{margin:6px 0}
+.chip{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:20px;
+border:1px solid var(--line);color:var(--dim);margin:2px 4px 2px 0}
+.chip.on{border-color:#1e5c38;color:var(--good)}
+.chip.no{border-color:#5c2320;color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+color:var(--dim);font-size:12.5px}
+label.cb{display:flex;gap:9px;align-items:flex-start;padding:7px 0;cursor:pointer}
+label.cb input{margin-top:4px;flex:0 0 auto}
+</style></head><body><div class="wrap">
+
+<h1>Gameweek 2 — weekly routine</h1>
+<p class="sub">Generated 2026-08-26 14:29 UTC · deadline and fixtures read live from the FPL API</p>
+
+<div class="dl"><b>⏰ Deadline: 2026-08-28T17:30:00Z</b><br>
+<span class="dim">Everything below has to be done before this. The single highest-value item
+is step 6 (team news) — it is the one input this model does not have.</span></div>
+
+<h2>The week at a glance <span class="when">what to do, and when</span></h2>
+<table>
+ <tr><th>when</th><th>what</th><th>why it matters</th></tr>
+ <tr><td><b>Sat–Sun</b><br><span class="dim">after your matches</span></td>
+  <td>Record actual score + rank</td>
+  <td>Feeds model-accuracy tracking. Without it there is no way to know if the model is
+   working.</td></tr>
+ <tr><td><b>Mon–Tue</b></td><td>Refresh data, re-project, scan injuries</td>
+  <td>Injury news breaks early in the week. Prices move daily.</td></tr>
+ <tr><td><b>Wed–Thu</b></td><td>Decide transfers; check price rises</td>
+  <td>Buy before a rise, sell before a fall. Team value compounds.</td></tr>
+ <tr><td class="warn"><b>Fri (deadline day)</b></td>
+  <td class="warn"><b>Press conferences → confirm XI, captain, bench order</b></td>
+  <td class="warn">Managers confirm line-ups Thu/Fri. This is where the real edge is.</td></tr>
+</table>
+
+<h2>1 · Post-match: record what happened <span class="when">Saturday / Sunday</span></h2>
+<div class="card">
+<div class="step"><div class="n">1</div><div class="b"><div class="t">Log your actual score and rank</div><div class="d">The ledger compares what the model projected against what you really scored. That comparison is the only feedback loop in the system — skip it and the model can never be corrected.</div></div></div>
+<div class="cmd">python3 model/ledger.py score --gw 2 --entry-id &lt;your FPL id&gt;
+python3 model/ledger.py report      # model accuracy so far</div>
+<div class="step"><div class="n">2</div><div class="b"><div class="t">Confirm which draft you actually used</div><div class="d">If you deviated from the model (which is often correct), record that too — otherwise the accuracy figures are measuring a team you never fielded.</div></div></div>
+<div class="cmd">python3 model/ledger.py confirm --gw 2 --draft A</div>
+</div>
+
+<h2>2 · Refresh and re-project <span class="when">Monday / Tuesday</span></h2>
+<div class="card">
+<div class="step"><div class="n">3</div><div class="b"><div class="t">Pull fresh data from the FPL API</div><div class="d">Prices, injuries, availability flags and ownership all change daily. Everything downstream is only as current as this step.</div></div></div>
+<div class="cmd">python3 -c "import urllib.request as u;open('data/bootstrap.json','wb').write(u.urlopen(u.Request('https://fantasy.premierleague.com/api/bootstrap-static/',headers={'User-Agent':'Mozilla/5.0'})).read())"
+python3 -c "import urllib.request as u;open('data/fixtures.json','wb').write(u.urlopen(u.Request('https://fantasy.premierleague.com/api/fixtures/',headers={'User-Agent':'Mozilla/5.0'})).read())"</div>
+<div class="step"><div class="n">4</div><div class="b"><div class="t">Re-project GW2 and rebuild candidate squads</div><div class="d">Produces several drafts so you can compare a balanced team against a differential one rather than being handed a single answer.</div></div></div>
+<div class="cmd">python3 -m bw_model.project 2 1
+python3 model/pick_squad.py --gw 2 --src bw_projections_gw2_h1.csv
+python3 model/render_html.py --gw 2 --src drafts_gw2.json</div>
+<div class="step"><div class="n">5</div><div class="b"><div class="t">Check a longer horizon before transferring</div><div class="d">A transfer is a multi-week commitment. Projecting 4 gameweeks ahead stops you buying someone for one good fixture followed by three bad ones.</div></div></div>
+<div class="cmd">python3 -m bw_model.project 2 4     # 4-gameweek horizon</div>
+</div>
+
+<h2>3 · Team news — the part that actually wins points <span class="when">Thursday / Friday</span></h2>
+<blockquote><b>Why this section matters more than the rest.</b> This model's only
+demonstrated skill is predicting <i>who plays</i>. Conditional on a player starting it has
+<b>no useful idea</b> how many points he'll score (R² is negative on starters). So the
+highest-value thing you can do is feed it better availability information — which is exactly
+what these skills do.</blockquote>
+<div class="card">
+<div class="step"><div class="n">6</div><div class="b"><div class="t">Injuries and suspensions</div><div class="d">Who is out, who is back, and is a returning player fit enough to actually start rather than be an hour off the bench?</div></div></div>
+<div class="cmd">python3 -m bw_model.availability --squad ledger    # injuries, rotation, market
+Run skill:  fpl-injury-watch                      # web sources the API misses</div>
+<div class="step"><div class="n">7</div><div class="b"><div class="t">Rotation and starter risk</div><div class="d">An available player is not necessarily a starting player. Midweek European or cup fixtures are the usual cause.</div></div></div>
+<div class="cmd">Run skill:  fpl-starter-check</div>
+<div class="step"><div class="n">8</div><div class="b"><div class="t">Combined pre-deadline pass (do this last)</div><div class="d">Cross-checks availability against predicted line-ups after the Friday press conferences. This is your final gate before the deadline.</div></div></div>
+<div class="cmd">Run skill:  fpl-lineup-check</div>
+<div class="step"><div class="n">9</div><div class="b"><div class="t">Price moves</div><div class="d">Rises and falls are small per week but compound into team value, which is future flexibility. Buy ahead of a rise where you were going to buy anyway.</div></div></div>
+<div class="cmd">Run skill:  fpl-price-watch</div>
+</div>
+
+<h2>4 · Transfers <span class="when">Wednesday → deadline</span></h2>
+<div class="card">
+<h3>The decision rule</h3>
+<ul>
+<li><b>A hit must clear −4 over the horizon, not just this week.</b> Compare the EP gain
+across the next 3–4 gameweeks against the 4 points you pay.</li>
+<li><b>Free transfers bank up to 5</b> (1 + 4 extra). A saved transfer has real option value —
+roughly 1.5–2 points by common solver convention — so rolling is often better than a
+marginal move.</li>
+<li><b>Never transfer on EP alone.</b> The model's EP <i>ordering</i> is informative; the
+<i>values</i> are rough. A 0.3 EP difference is noise, not a reason to act.</li>
+<li><b>Selling loses you money.</b> You sell at purchase price plus half of any rise
+(<code>transfers_sell_on_fee 0.5</code>), so churn quietly erodes team value.</li>
+</ul>
+<h3>Red flags that justify a hit</h3>
+<ul>
+<li>A player is injured, suspended, or flagged and will not play</li>
+<li>A starter has clearly lost his place (not one rested week — check the trend)</li>
+<li>A price fall is imminent on someone you were selling anyway</li>
+</ul>
+</div>
+
+<h2>5 · Chips <span class="when">assess every week, fire rarely</span></h2>
+<div class="card">
+<p>Available in this gameweek: <span class="chip on">3xc</span><span class="chip on">bboost</span><span class="chip on">freehit</span><span class="chip on">wildcard</span></p>
+<div class="cmd">python3 model/chip_watch.py --gw 2    # scans for doubles/blanks + expiry warnings</div>
+<p class="dim">Eight chips this season — two of each type, one usable in GW1–19 and one in
+GW20–38. The split means an unused first-half chip is <b>lost</b>, so they cannot be hoarded
+indefinitely.</p>
+<blockquote class="b"><b>No double gameweek, no blanks — every team plays exactly once.</b> Measured from last season's data, firing a chip in a plain single gameweek is worth about <b>7 points</b>:<ul><li><b>Triple Captain</b> — gains one extra copy of your captain. Mean started score is 3.6 pts, so an average week gains ~3.6; the best single score in a typical gameweek is ~17, so a well-timed one gains 8–12.</li><li><b>Bench Boost</b> — a 4-man bench of squad-fillers averages ~6.7 pts (1.67 each, blanks included). On a double gameweek with all four starting, 12–20.</li></ul>Both roughly <b>double</b> in a double gameweek. Spending either now is burning the upside for a below-average return.</blockquote>
+<h3>When each chip is actually worth playing</h3>
+<table>
+ <tr><th>chip</th><th>fire it when</th><th>not when</th></tr>
+ <tr><td><b>Bench Boost</b></td>
+  <td>A double gameweek where all 15 players have 2 fixtures and are fit</td>
+  <td>Any week your bench has rotation risks or blanks</td></tr>
+ <tr><td><b>Triple Captain</b></td>
+  <td>A premium attacker with two fixtures, ideally both at home to weak defences</td>
+  <td>A single gameweek — you are spending a chip for ~3.6 expected points</td></tr>
+ <tr><td><b>Free Hit</b></td>
+  <td>A big blank gameweek where you cannot field 11 players</td>
+  <td>As a substitute for planning; it reverts your squad next week</td></tr>
+ <tr><td><b>Wildcard</b></td>
+  <td>Your squad structure is broken (4+ transfers needed), or ahead of a
+   known good fixture swing</td>
+  <td>Early, in a panic, over one or two bad results</td></tr>
+</table>
+<blockquote>Double gameweeks are not yet scheduled — they appear once cup rounds are drawn
+and fixtures are postponed, typically from around GW18 onward. That is the argument for
+patience with the first-half chips, balanced against losing them at GW19.</blockquote>
+</div>
+
+<h2>6 · Final XI, captain and bench order <span class="when">deadline day</span></h2>
+<div class="card">
+<div class="step"><div class="n">10</div><div class="b"><div class="t">Pick the starting XI</div><div class="d">Prefer high P(start) over marginally higher EP. A 0.2 EP edge is worthless if the player has a 60% chance of starting.</div></div></div>
+<div class="step"><div class="n">11</div><div class="b"><div class="t">Choose the captain on ceiling, not floor</div><div class="d">The model ranks by expected points, which rewards a high floor — it will happily suggest a defender. Captaincy is about upside, which this model cannot see. Prefer a premium attacker with a good fixture, and require a high P(start): a captain who does not play is a double-weighted zero.</div></div></div>
+<div class="step"><div class="n">12</div><div class="b"><div class="t">Set the vice-captain deliberately</div><div class="d">The VC is doubled only if the captain does not play at all. Pick someone in a DIFFERENT match to your captain where possible, so one postponement or benching does not take out both.</div></div></div>
+<div class="step"><div class="n">13</div><div class="b"><div class="t">Order the bench</div><div class="d">Autosubs fire in bench order. Put the player most likely to start first. Your backup goalkeeper only ever substitutes for your goalkeeper, so his position in the order is irrelevant.</div></div></div>
+</div>
+
+<h2>7 · This gameweek's fixtures</h2>
+<div class="card">
+<p class="dim">Difficulty is FPL's own 1–5 rating (lower is easier). Doubles:
+<b>none</b> · Blanks: <b>none</b></p>
+<table><tr><th>fixture</th><th class="num">home diff</th><th class="num">away diff</th>
+<th>kick-off</th></tr><tr><td>CRY v MCI</td><td class="num">4</td><td class="num">3</td><td class="dim">2026-08-28 19:00</td></tr><tr><td>LIV v NFO</td><td class="num">3</td><td class="num">4</td><td class="dim">2026-08-29 11:30</td></tr><tr><td>BOU v EVE</td><td class="num">3</td><td class="num">3</td><td class="dim">2026-08-29 14:00</td></tr><tr><td>COV v HUL</td><td class="num">2</td><td class="num">2</td><td class="dim">2026-08-29 14:00</td></tr><tr><td>TOT v NEW</td><td class="num">2</td><td class="num">3</td><td class="dim">2026-08-29 16:30</td></tr><tr><td>CHE v BHA</td><td class="num">2</td><td class="num">4</td><td class="dim">2026-08-30 13:00</td></tr><tr><td>LEE v BRE</td><td class="num">3</td><td class="num">3</td><td class="dim">2026-08-30 13:00</td></tr><tr><td>SUN v FUL</td><td class="num">2</td><td class="num">3</td><td class="dim">2026-08-30 13:00</td></tr><tr><td>MUN v IPS</td><td class="num">2</td><td class="num">4</td><td class="dim">2026-08-30 15:30</td></tr><tr><td>AVL v ARS</td><td class="num">4</td><td class="num">4</td><td class="dim">2026-08-31 19:00</td></tr></table>
+</div>
+
+<h2>8 · Record the decision</h2>
+<div class="card">
+<label class="cb"><input type="checkbox"> Score and rank logged for the previous gameweek</label>
+<label class="cb"><input type="checkbox"> Data refreshed (bootstrap + fixtures)</label>
+<label class="cb"><input type="checkbox"> Projections and drafts rebuilt</label>
+<label class="cb"><input type="checkbox"> Injuries checked (<code>fpl-injury-watch</code>)</label>
+<label class="cb"><input type="checkbox"> Rotation checked (<code>fpl-starter-check</code>)</label>
+<label class="cb"><input type="checkbox"> Line-ups checked after press conferences
+ (<code>fpl-lineup-check</code>)</label>
+<label class="cb"><input type="checkbox"> Transfer decided (or deliberately rolled)</label>
+<label class="cb"><input type="checkbox"> Chip decision made and recorded</label>
+<label class="cb"><input type="checkbox"> XI, captain, vice and bench order set</label>
+<label class="cb"><input type="checkbox"> Final team confirmed in the ledger</label>
+</div>
+
+<div class="foot">
+Generated by <code>model/render_weekly.py --gw 2</code> · deadline, fixtures and chip
+windows read live from <code>data/bootstrap.json</code><br>
+Artefacts for this gameweek live in <code>season/gw02/</code> ·
+model explainer: <code>reports/model-maths.html</code>
+</div>
+</div></body></html>

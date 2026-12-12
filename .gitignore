@@ -1,0 +1,31 @@
+# Downloaded / generated data (scripts/fetch_data.py recreates the inputs)
+data/*
+!data/.gitkeep
+
+# The reference workbooks are the original author's work: never commit
+*.xlsx
+*.xlsm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets and local state
+.env*
+!.env.example
+_private/
+
+# Tooling
+node_modules/
+.next/
+.vercel/
+.claude/
+.playwright-mcp/
+.firecrawl/
+.DS_Store

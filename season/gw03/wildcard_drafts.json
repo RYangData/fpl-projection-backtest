@@ -1,0 +1,306 @@
+{
+ "balanced": {
+  "shape": [
+   3,
+   5,
+   2
+  ],
+  "cost": 99.8,
+  "xi_ep_per_gw": 44.54,
+  "xi_spend": 80.5,
+  "bench_spend": 19.3,
+  "captain": "Haaland",
+  "vice": "B.Fernandes",
+  "xi": [
+   {
+    "name": "Lammens",
+    "team": "MUN",
+    "pos": "GK",
+    "price": 5.0,
+    "ep": 9.87,
+    "start_prob": 0.868,
+    "own": 14.3
+   },
+   {
+    "name": "Gabriel",
+    "team": "ARS",
+    "pos": "DEF",
+    "price": 8.0,
+    "ep": 12.95,
+    "start_prob": 0.85,
+    "own": 26.9
+   },
+   {
+    "name": "Senesi",
+    "team": "TOT",
+    "pos": "DEF",
+    "price": 6.0,
+    "ep": 12.64,
+    "start_prob": 0.875,
+    "own": 6.2
+   },
+   {
+    "name": "Van Hecke",
+    "team": "TOT",
+    "pos": "DEF",
+    "price": 5.0,
+    "ep": 11.22,
+    "start_prob": 0.872,
+    "own": 8.1
+   },
+   {
+    "name": "B.Fernandes",
+    "team": "MUN",
+    "pos": "MID",
+    "price": 12.0,
+    "ep": 14.53,
+    "start_prob": 0.869,
+    "own": 48.4
+   },
+   {
+    "name": "Ndiaye",
+    "team": "EVE",
+    "pos": "MID",
+    "price": 6.0,
+    "ep": 11.73,
+    "start_prob": 0.86,
+    "own": 14.4
+   },
+   {
+    "name": "Damsgaard",
+    "team": "BRE",
+    "pos": "MID",
+    "price": 5.5,
+    "ep": 11.54,
+    "start_prob": 0.83,
+    "own": 0.5
+   },
+   {
+    "name": "Tavernier",
+    "team": "BOU",
+    "pos": "MID",
+    "price": 6.0,
+    "ep": 11.44,
+    "start_prob": 0.851,
+    "own": 2.4
+   },
+   {
+    "name": "Gro\u00df",
+    "team": "BHA",
+    "pos": "MID",
+    "price": 5.5,
+    "ep": 11.28,
+    "start_prob": 0.859,
+    "own": 14.1
+   },
+   {
+    "name": "Haaland",
+    "team": "MCI",
+    "pos": "FWD",
+    "price": 15.5,
+    "ep": 15.38,
+    "start_prob": 0.825,
+    "own": 70.4
+   },
+   {
+    "name": "Calvert-Lewin",
+    "team": "LEE",
+    "pos": "FWD",
+    "price": 6.0,
+    "ep": 11.05,
+    "start_prob": 0.849,
+    "own": 26.9
+   }
+  ],
+  "bench": [
+   {
+    "name": "Konsa",
+    "team": "ARS",
+    "pos": "DEF",
+    "price": 4.4,
+    "ep": 10.7,
+    "start_prob": 0.829,
+    "own": 10.5
+   },
+   {
+    "name": "Thiaw",
+    "team": "NEW",
+    "pos": "DEF",
+    "price": 5.0,
+    "ep": 11.0,
+    "start_prob": 0.863,
+    "own": 1.9
+   },
+   {
+    "name": "Verbruggen",
+    "team": "BHA",
+    "pos": "GK",
+    "price": 4.5,
+    "ep": 9.37,
+    "start_prob": 0.9,
+    "own": 21.6
+   },
+   {
+    "name": "Beto",
+    "team": "EVE",
+    "pos": "FWD",
+    "price": 5.4,
+    "ep": 9.58,
+    "start_prob": 0.723,
+    "own": 2.0
+   }
+  ]
+ },
+ "top_heavy": {
+  "shape": [
+   3,
+   5,
+   2
+  ],
+  "cost": 99.8,
+  "xi_ep_per_gw": 44.59,
+  "xi_spend": 81.0,
+  "bench_spend": 18.8,
+  "captain": "Haaland",
+  "vice": "B.Fernandes",
+  "xi": [
+   {
+    "name": "Lammens",
+    "team": "MUN",
+    "pos": "GK",
+    "price": 5.0,
+    "ep": 9.87,
+    "start_prob": 0.868,
+    "own": 14.3
+   },
+   {
+    "name": "Gabriel",
+    "team": "ARS",
+    "pos": "DEF",
+    "price": 8.0,
+    "ep": 12.95,
+    "start_prob": 0.85,
+    "own": 26.9
+   },
+   {
+    "name": "Senesi",
+    "team": "TOT",
+    "pos": "DEF",
+    "price": 6.0,
+    "ep": 12.64,
+    "start_prob": 0.875,
+    "own": 6.2
+   },
+   {
+    "name": "Van Hecke",
+    "team": "TOT",
+    "pos": "DEF",
+    "price": 5.0,
+    "ep": 11.22,
+    "start_prob": 0.872,
+    "own": 8.1
+   },
+   {
+    "name": "B.Fernandes",
+    "team": "MUN",
+    "pos": "MID",
+    "price": 12.0,
+    "ep": 14.53,
+    "start_prob": 0.869,
+    "own": 48.4
+   },
+   {
+    "name": "Ndiaye",
+    "team": "EVE",
+    "pos": "MID",
+    "price": 6.0,
+    "ep": 11.73,
+    "start_prob": 0.86,
+    "own": 14.4
+   },
+   {
+    "name": "Damsgaard",
+    "team": "BRE",
+    "pos": "MID",
+    "price": 5.5,
+    "ep": 11.54,
+    "start_prob": 0.83,
+    "own": 0.5
+   },
+   {
+    "name": "Tavernier",
+    "team": "BOU",
+    "pos": "MID",
+    "price": 6.0,
+    "ep": 11.44,
+    "start_prob": 0.851,
+    "own": 2.4
+   },
+   {
+    "name": "Schade",
+    "team": "BRE",
+    "pos": "MID",
+    "price": 6.0,
+    "ep": 11.43,
+    "start_prob": 0.855,
+    "own": 3.8
+   },
+   {
+    "name": "Haaland",
+    "team": "MCI",
+    "pos": "FWD",
+    "price": 15.5,
+    "ep": 15.38,
+    "start_prob": 0.825,
+    "own": 70.4
+   },
+   {
+    "name": "Calvert-Lewin",
+    "team": "LEE",
+    "pos": "FWD",
+    "price": 6.0,
+    "ep": 11.05,
+    "start_prob": 0.849,
+    "own": 26.9
+   }
+  ],
+  "bench": [
+   {
+    "name": "Konsa",
+    "team": "ARS",
+    "pos": "DEF",
+    "price": 4.4,
+    "ep": 10.7,
+    "start_prob": 0.829,
+    "own": 10.5
+   },
+   {
+    "name": "Shaw",
+    "team": "MUN",
+    "pos": "DEF",
+    "price": 4.5,
+    "ep": 9.87,
+    "start_prob": 0.876,
+    "own": 17.3
+   },
+   {
+    "name": "Leno",
+    "team": "FUL",
+    "pos": "GK",
+    "price": 4.5,
+    "ep": 9.32,
+    "start_prob": 0.9,
+    "own": 3.1
+   },
+   {
+    "name": "Beto",
+    "team": "EVE",
+    "pos": "FWD",
+    "price": 5.4,
+    "ep": 9.58,
+    "start_prob": 0.723,
+    "own": 2.0
+   }
+  ]
+ }
+}

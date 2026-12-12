@@ -1,0 +1,150 @@
+{
+ "shape": [
+  3,
+  5,
+  2
+ ],
+ "cost": 100.0,
+ "xi_ep_per_gw": 47.93,
+ "captain": "Haaland",
+ "vice": "B.Fernandes",
+ "xi": [
+  {
+   "name": "Lammens",
+   "team": "MUN",
+   "pos": "GK",
+   "price": 5.0,
+   "ep": 10.67,
+   "start_prob": 0.943,
+   "own": 13.7
+  },
+  {
+   "name": "Gabriel",
+   "team": "ARS",
+   "pos": "DEF",
+   "price": 8.0,
+   "ep": 14.16,
+   "start_prob": 0.936,
+   "own": 25.9
+  },
+  {
+   "name": "White",
+   "team": "ARS",
+   "pos": "DEF",
+   "price": 5.5,
+   "ep": 12.19,
+   "start_prob": 0.861,
+   "own": 7.3
+  },
+  {
+   "name": "Van Hecke",
+   "team": "TOT",
+   "pos": "DEF",
+   "price": 4.9,
+   "ep": 12.08,
+   "start_prob": 0.945,
+   "own": 7.6
+  },
+  {
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "pos": "MID",
+   "price": 12.0,
+   "ep": 15.66,
+   "start_prob": 0.944,
+   "own": 48.6
+  },
+  {
+   "name": "Ndiaye",
+   "team": "MCI",
+   "pos": "MID",
+   "price": 6.0,
+   "ep": 12.85,
+   "start_prob": 0.94,
+   "own": 12.9
+  },
+  {
+   "name": "Tavernier",
+   "team": "BOU",
+   "pos": "MID",
+   "price": 6.0,
+   "ep": 12.46,
+   "start_prob": 0.936,
+   "own": 2.3
+  },
+  {
+   "name": "E.Le F\u00e9e",
+   "team": "SUN",
+   "pos": "MID",
+   "price": 5.9,
+   "ep": 12.35,
+   "start_prob": 0.941,
+   "own": 6.2
+  },
+  {
+   "name": "Gro\u00df",
+   "team": "BHA",
+   "pos": "MID",
+   "price": 5.5,
+   "ep": 12.23,
+   "start_prob": 0.94,
+   "own": 15.0
+  },
+  {
+   "name": "Haaland",
+   "team": "MCI",
+   "pos": "FWD",
+   "price": 15.5,
+   "ep": 17.08,
+   "start_prob": 0.925,
+   "own": 71.4
+  },
+  {
+   "name": "Calvert-Lewin",
+   "team": "LEE",
+   "pos": "FWD",
+   "price": 6.0,
+   "ep": 12.06,
+   "start_prob": 0.935,
+   "own": 26.1
+  }
+ ],
+ "bench": [
+  {
+   "name": "Wieffer",
+   "team": "BHA",
+   "pos": "DEF",
+   "price": 5.0,
+   "ep": 11.7,
+   "start_prob": 0.811,
+   "own": 0.5
+  },
+  {
+   "name": "De Cuyper",
+   "team": "BHA",
+   "pos": "DEF",
+   "price": 4.7,
+   "ep": 10.99,
+   "start_prob": 0.818,
+   "own": 16.0
+  },
+  {
+   "name": "Leno",
+   "team": "FUL",
+   "pos": "GK",
+   "price": 4.5,
+   "ep": 9.86,
+   "start_prob": 0.957,
+   "own": 3.1
+  },
+  {
+   "name": "McBurnie",
+   "team": "HUL",
+   "pos": "FWD",
+   "price": 5.5,
+   "ep": 10.28,
+   "start_prob": 0.89,
+   "own": 2.1
+  }
+ ]
+}

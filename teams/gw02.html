@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPL GW2 — Team Sheet</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ background:#0b1220;color:#e6edf5;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:23px;letter-spacing:-.2px}
+.sub{color:#7d9ec4;margin:4px 0 18px;font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.bar div{background:#14243c;border:1px solid #22375a;border-radius:8px;padding:7px 13px;font-size:12px}
+.bar b{color:#4ade80}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#14243c;border:1px solid #22375a;color:#a9c4e0;border-radius:8px 8px 0 0;
+ padding:9px 15px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1d3557;color:#fff;border-color:#3b6ea5}
+.tab .m{display:block;font-size:11px;font-weight:400;color:#7d9ec4;margin-top:2px}
+.tab.on .m{color:#bcd6ee}
+.panel{display:none}.panel.on{display:block}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px;font-size:12px}
+.meta span{background:#0f1c30;border:1px solid #1e3352;border-radius:6px;padding:5px 11px}
+.pitch{background:linear-gradient(#123021,#0d2318);border:1px solid #1d4230;
+ border-radius:12px;padding:22px 14px;margin-bottom:18px}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.row:last-child{margin-bottom:0}
+.card{background:#101d33;border:1px solid #25406a;border-radius:9px;padding:9px;
+ width:132px;position:relative;text-align:center}
+.card.c{border-color:#4ade80;box-shadow:0 0 0 1px #4ade80 inset}
+.card.v{border-color:#facc15}
+.nm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:11px;color:#8fb0d0;margin-top:1px}
+.st{font-size:11px;color:#cfe0f2;margin-top:5px}
+.st b{color:#4ade80}
+.dc{font-size:10px;color:#f0abfc;margin-top:2px}
+.badge{position:absolute;top:-7px;right:-6px;width:22px;height:22px;border-radius:50%;
+ font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.badge.c{background:#4ade80;color:#08131f}.badge.v{background:#facc15;color:#08131f}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:#7d9ec4;margin:16px 0 9px}
+.bench{display:flex;gap:10px;flex-wrap:wrap}
+.bench .card{background:#0d1729;border-color:#1e3352;width:124px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.why th{text-align:left;color:#7d9ec4;font-size:11px;text-transform:uppercase;
+ letter-spacing:.6px;padding:6px 9px;border-bottom:1px solid #22375a}
+table.why td{padding:9px;border-bottom:1px solid #16273f;vertical-align:top}
+table.why td.num{text-align:right;font-variant-numeric:tabular-nums;color:#cfe0f2;width:52px}
+table.why td.rs{color:#b8cde4;line-height:1.55}
+table.why td.rs b{color:#4ade80}
+table.why .warn{color:#fbbf24}
+table.why .pp{display:block;font-size:11px;color:#7d9ec4;font-weight:400;margin-top:2px}
+.caveat{background:#241a10;border:1px solid #5c4420;border-left:3px solid #fbbf24;
+ border-radius:0 9px 9px 0;padding:13px 16px;margin-bottom:18px;font-size:12.5px;
+ line-height:1.65;color:#f0dfc0}
+.caveat b{color:#fcd34d}
+.caveat code{background:#3a2c14;padding:1px 5px;border-radius:4px;font-size:11.5px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid #1a2c47}
+th{color:#7d9ec4;font-weight:600;font-size:11px;text-transform:uppercase}
+.ok{color:#4ade80;font-weight:700}.bad{color:#f87171;font-weight:700}
+.note{background:#131f36;border-left:3px solid #3b6ea5;padding:11px 14px;border-radius:0 7px 7px 0;
+ font-size:12px;color:#b9d0e6;margin-top:16px}
+.note b{color:#e6edf5}
+a{color:#7dd3fc}
+</style></head><body><div class="wrap">
+<h1>⚽ FPL 2026/27 — Gameweek 2</h1>
+<div class="sub">3 candidate drafts · generated 2026-08-25 14:23 UTC · deadline Fri 21 Aug 2026 17:30 UTC</div>
+<div class="bar">
+ <div>Fitted P(start) <b>logistic</b></div><div>Budget <b>£100.0m</b></div>
+ <div>prec@20 <b>4.04</b></div><div>DC <b>NB (MID/FWD)</b></div>
+ <div>Validated <b>walk-forward</b></div>
+</div>
+<div class="caveat">
+<b>Read this before acting on the squad above.</b> The model was rebuilt and re-validated on
+21 Aug 2026 (11-agent review, 10 measured iterations). Its honest standing:
+<br>&bull; <b>Almost all of its measured skill is in predicting who PLAYS</b>, not how many points
+a starter scores. Scored on starters only it returns <b>R&sup2; &minus;0.233</b> — worse than
+predicting the mean. Treat the EP <i>ordering</i> as useful and the EP <i>values</i> as rough.
+<br>&bull; It <b>does not beat</b> <code>minutes &times; points-per-game</code> by a statistically
+significant margin, and FPL's own published <code>xP</code> outscores it (6.98 vs 4.30 prec@20).
+FPL has team news and lineup intelligence this model does not.
+<br>&bull; <b>No team news is in these numbers.</b> Run the <code>fpl-lineup-check</code> skill
+before the deadline — that is where the real edge is, not in the maths.
+<br>&bull; The <b>premium-price verdict is a hypothesis, not a finding</b>: EP per £m falls
+monotonically with price here, so the optimiser avoids £9m+ players and leaves money unspent.
+The model has no way to value a rare 15-point haul, which is exactly what premiums are bought for.
+</div>
+<div class="tabs"><div class="tab on" onclick="pick(0)">A · Balanced (max EP)<span class="m">XI EP 53.2 · £100.0m · 5-4-1</span></div><div class="tab" onclick="pick(1)">B · Differential (low ownership)<span class="m">XI EP 53.2 · £90.0m · 5-4-1</span></div><div class="tab" onclick="pick(2)">C · Premium defence (DC-aware, 5 DEF)<span class="m">XI EP 52.6 · £91.0m · 5-4-1</span></div></div>
+<div class="panel on">
+ <div class="meta">
+  <span>Formation <b>5-4-1</b></span><span>Spend <b>£100.0m</b></span>
+  <span>XI EP <b>53.2</b></span><span>Captain <b>João Pedro</b></span>
+  <span>Vice <b>Canvot</b></span><span>Total ownership <b>302.2%</b></span>
+ </div>
+ <div class="pitch"><div class="row"><div class="card"><div class="nm">Pickford</div><div class="tm">GK · EVE · £5.5m</div><div class="st">EP <b>4.0</b> · own 9%</div></div></div><div class="row"><div class="card v"><div class="badge v">V</div><div class="nm">Canvot</div><div class="tm">DEF · CRY · £5.0m</div><div class="st">EP <b>5.2</b> · own 0%</div><div class="dc">DC 84%</div></div><div class="card"><div class="nm">O'Shea</div><div class="tm">DEF · IPS · £4.0m</div><div class="st">EP <b>5.1</b> · own 4%</div></div><div class="card"><div class="nm">Senesi</div><div class="tm">DEF · TOT · £6.0m</div><div class="st">EP <b>5.1</b> · own 8%</div><div class="dc">DC 74%</div></div><div class="card"><div class="nm">Greaves</div><div class="tm">DEF · IPS · £4.0m</div><div class="st">EP <b>5.1</b> · own 2%</div></div><div class="card"><div class="nm">Richards</div><div class="tm">DEF · CRY · £5.0m</div><div class="st">EP <b>5.1</b> · own 1%</div><div class="dc">DC 67%</div></div></div><div class="row"><div class="card"><div class="nm">Palmer</div><div class="tm">MID · CHE · £9.5m</div><div class="st">EP <b>4.7</b> · own 12%</div></div><div class="card"><div class="nm">Szoboszlai</div><div class="tm">MID · LIV · £7.0m</div><div class="st">EP <b>4.6</b> · own 43%</div><div class="dc">DC 30%</div></div><div class="card"><div class="nm">Tavernier</div><div class="tm">MID · BOU · £6.0m</div><div class="st">EP <b>4.6</b> · own 2%</div><div class="dc">DC 21%</div></div><div class="card"><div class="nm">Gakpo</div><div class="tm">MID · LIV · £7.0m</div><div class="st">EP <b>4.5</b> · own 5%</div></div></div><div class="row"><div class="card c"><div class="badge c">C</div><div class="nm">João Pedro</div><div class="tm">FWD · CHE · £7.5m</div><div class="st">EP <b>5.2</b> · own 66%</div></div></div></div>
+ <h3>Bench (autosub order)</h3>
+ <div class="bench"><div class="card"><div class="nm">Raya</div><div class="tm">GK · ARS · £6.0m</div><div class="st">EP <b>3.6</b> · own 38%</div></div><div class="card"><div class="nm">Ndiaye</div><div class="tm">MID · EVE · £6.0m</div><div class="st">EP <b>4.4</b> · own 16%</div><div class="dc">DC 31%</div></div><div class="card"><div class="nm">Haaland</div><div class="tm">FWD · MCI · £15.5m</div><div class="st">EP <b>4.4</b> · own 69%</div></div><div class="card"><div class="nm">Calvert-Lewin</div><div class="tm">FWD · LEE · £6.0m</div><div class="st">EP <b>2.9</b> · own 30%</div></div></div>
+ <h3>Why each pick — generated from the model's own numbers</h3>
+ <table class="why">
+  <tr><th>Player</th><th>£</th><th>EP</th><th>Reasoning</th></tr>
+  <tr><td><b>Pickford</b><span class="pp">GK EVE</span></td><td class="num">5.5</td><td class="num">3.98</td><td class="rs"><b>nailed</b> — P(start) 90%</td></tr><tr><td><b>Canvot</b><span class="pp">DEF CRY</span></td><td class="num">5.0</td><td class="num">5.18</td><td class="rs">likely starter — P(start) 80% · <b>defensive-contribution machine</b> — 84% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · <b>best-value band</b> — 1.04 EP per £m · differential — 0.3% owned, so a return gains rank on the field · <b>vice</b>: second on EP × P(start)</td></tr><tr><td><b>O'Shea</b><span class="pp">DEF IPS</span></td><td class="num">4.0</td><td class="num">5.13</td><td class="rs"><b>nailed</b> — P(start) 90% · <b>best-value band</b> — 1.28 EP per £m</td></tr><tr><td><b>Senesi</b><span class="pp">DEF TOT</span></td><td class="num">6.0</td><td class="num">5.13</td><td class="rs"><b>nailed</b> — P(start) 88% · <b>defensive-contribution machine</b> — 74% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · good value — 0.85 EP per £m</td></tr><tr><td><b>Greaves</b><span class="pp">DEF IPS</span></td><td class="num">4.0</td><td class="num">5.07</td><td class="rs"><b>nailed</b> — P(start) 90% · <b>best-value band</b> — 1.27 EP per £m · differential — 1.5% owned, so a return gains rank on the field</td></tr><tr><td><b>Richards</b><span class="pp">DEF CRY</span></td><td class="num">5.0</td><td class="num">5.07</td><td class="rs">likely starter — P(start) 81% · <b>defensive-contribution machine</b> — 67% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · <b>best-value band</b> — 1.01 EP per £m · differential — 0.7% owned, so a return gains rank on the field</td></tr><tr><td><b>Palmer</b><span class="pp">MID CHE</span></td><td class="num">9.5</td><td class="num">4.74</td><td class="rs">likely starter — P(start) 78% · <span class='warn'>premium price — only 0.50 EP per £m; the model does not think the ceiling justifies the cost</span></td></tr><tr><td><b>Szoboszlai</b><span class="pp">MID LIV</span></td><td class="num">7.0</td><td class="num">4.62</td><td class="rs"><b>nailed</b> — P(start) 87% · heavily owned (43%) — captaincy here protects rank rather than gaining it</td></tr><tr><td><b>Tavernier</b><span class="pp">MID BOU</span></td><td class="num">6.0</td><td class="num">4.62</td><td class="rs"><b>nailed</b> — P(start) 85% · good value — 0.77 EP per £m · differential — 2.0% owned, so a return gains rank on the field</td></tr><tr><td><b>Gakpo</b><span class="pp">MID LIV</span></td><td class="num">7.0</td><td class="num">4.49</td><td class="rs"><b>nailed</b> — P(start) 85%</td></tr><tr><td><b>João Pedro</b><span class="pp">FWD CHE</span></td><td class="num">7.5</td><td class="num">5.19</td><td class="rs">likely starter — P(start) 81% · heavily owned (66%) — captaincy here protects rank rather than gaining it · <b>captain</b>: highest EP × P(start) in the XI — the weighting matters because a captain who does not start is a double-weighted zero</td></tr>
+ </table>
+ <h3>Constraint check</h3>
+ <table></table>
+ <h3>Club spread</h3><div class="meta"><span>IPS&nbsp;2, CRY&nbsp;2, EVE&nbsp;2, LIV&nbsp;2, CHE&nbsp;2, TOT&nbsp;1, ARS&nbsp;1, BOU&nbsp;1, MCI&nbsp;1, LEE&nbsp;1</span></div>
+</div><div class="panel">
+ <div class="meta">
+  <span>Formation <b>5-4-1</b></span><span>Spend <b>£90.0m</b></span>
+  <span>XI EP <b>53.2</b></span><span>Captain <b>João Pedro</b></span>
+  <span>Vice <b>Canvot</b></span><span>Total ownership <b>179.1%</b></span>
+ </div>
+ <div class="pitch"><div class="row"><div class="card"><div class="nm">Henderson</div><div class="tm">GK · CRY · £5.0m</div><div class="st">EP <b>4.3</b> · own 2%</div></div></div><div class="row"><div class="card v"><div class="badge v">V</div><div class="nm">Canvot</div><div class="tm">DEF · CRY · £5.0m</div><div class="st">EP <b>5.2</b> · own 0%</div><div class="dc">DC 84%</div></div><div class="card"><div class="nm">O'Shea</div><div class="tm">DEF · IPS · £4.0m</div><div class="st">EP <b>5.1</b> · own 4%</div></div><div class="card"><div class="nm">Senesi</div><div class="tm">DEF · TOT · £6.0m</div><div class="st">EP <b>5.1</b> · own 8%</div><div class="dc">DC 74%</div></div><div class="card"><div class="nm">Greaves</div><div class="tm">DEF · IPS · £4.0m</div><div class="st">EP <b>5.1</b> · own 2%</div></div><div class="card"><div class="nm">Richards</div><div class="tm">DEF · CRY · £5.0m</div><div class="st">EP <b>5.1</b> · own 1%</div><div class="dc">DC 67%</div></div></div><div class="row"><div class="card"><div class="nm">Palmer</div><div class="tm">MID · CHE · £9.5m</div><div class="st">EP <b>4.7</b> · own 12%</div></div><div class="card"><div class="nm">Tavernier</div><div class="tm">MID · BOU · £6.0m</div><div class="st">EP <b>4.6</b> · own 2%</div><div class="dc">DC 21%</div></div><div class="card"><div class="nm">Gakpo</div><div class="tm">MID · LIV · £7.0m</div><div class="st">EP <b>4.5</b> · own 5%</div></div><div class="card"><div class="nm">Scott</div><div class="tm">MID · BOU · £6.0m</div><div class="st">EP <b>4.3</b> · own 2%</div><div class="dc">DC 50%</div></div></div><div class="row"><div class="card c"><div class="badge c">C</div><div class="nm">João Pedro</div><div class="tm">FWD · CHE · £7.5m</div><div class="st">EP <b>5.2</b> · own 66%</div></div></div></div>
+ <h3>Bench (autosub order)</h3>
+ <div class="bench"><div class="card"><div class="nm">Pickford</div><div class="tm">GK · EVE · £5.5m</div><div class="st">EP <b>4.0</b> · own 9%</div></div><div class="card"><div class="nm">Rogers</div><div class="tm">MID · CHE · £7.5m</div><div class="st">EP <b>4.2</b> · own 25%</div></div><div class="card"><div class="nm">Calvert-Lewin</div><div class="tm">FWD · LEE · £6.0m</div><div class="st">EP <b>2.9</b> · own 30%</div></div><div class="card"><div class="nm">Brobbey</div><div class="tm">FWD · SUN · £6.0m</div><div class="st">EP <b>2.8</b> · own 14%</div></div></div>
+ <h3>Why each pick — generated from the model's own numbers</h3>
+ <table class="why">
+  <tr><th>Player</th><th>£</th><th>EP</th><th>Reasoning</th></tr>
+  <tr><td><b>Henderson</b><span class="pp">GK CRY</span></td><td class="num">5.0</td><td class="num">4.30</td><td class="rs"><b>nailed</b> — P(start) 88% · good value — 0.86 EP per £m · differential — 1.9% owned, so a return gains rank on the field</td></tr><tr><td><b>Canvot</b><span class="pp">DEF CRY</span></td><td class="num">5.0</td><td class="num">5.18</td><td class="rs">likely starter — P(start) 80% · <b>defensive-contribution machine</b> — 84% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · <b>best-value band</b> — 1.04 EP per £m · differential — 0.3% owned, so a return gains rank on the field · <b>vice</b>: second on EP × P(start)</td></tr><tr><td><b>O'Shea</b><span class="pp">DEF IPS</span></td><td class="num">4.0</td><td class="num">5.13</td><td class="rs"><b>nailed</b> — P(start) 90% · <b>best-value band</b> — 1.28 EP per £m</td></tr><tr><td><b>Senesi</b><span class="pp">DEF TOT</span></td><td class="num">6.0</td><td class="num">5.13</td><td class="rs"><b>nailed</b> — P(start) 88% · <b>defensive-contribution machine</b> — 74% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · good value — 0.85 EP per £m</td></tr><tr><td><b>Greaves</b><span class="pp">DEF IPS</span></td><td class="num">4.0</td><td class="num">5.07</td><td class="rs"><b>nailed</b> — P(start) 90% · <b>best-value band</b> — 1.27 EP per £m · differential — 1.5% owned, so a return gains rank on the field</td></tr><tr><td><b>Richards</b><span class="pp">DEF CRY</span></td><td class="num">5.0</td><td class="num">5.07</td><td class="rs">likely starter — P(start) 81% · <b>defensive-contribution machine</b> — 67% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · <b>best-value band</b> — 1.01 EP per £m · differential — 0.7% owned, so a return gains rank on the field</td></tr><tr><td><b>Palmer</b><span class="pp">MID CHE</span></td><td class="num">9.5</td><td class="num">4.74</td><td class="rs">likely starter — P(start) 78% · <span class='warn'>premium price — only 0.50 EP per £m; the model does not think the ceiling justifies the cost</span></td></tr><tr><td><b>Tavernier</b><span class="pp">MID BOU</span></td><td class="num">6.0</td><td class="num">4.62</td><td class="rs"><b>nailed</b> — P(start) 85% · good value — 0.77 EP per £m · differential — 2.0% owned, so a return gains rank on the field</td></tr><tr><td><b>Gakpo</b><span class="pp">MID LIV</span></td><td class="num">7.0</td><td class="num">4.49</td><td class="rs"><b>nailed</b> — P(start) 85%</td></tr><tr><td><b>Scott</b><span class="pp">MID BOU</span></td><td class="num">6.0</td><td class="num">4.27</td><td class="rs"><b>nailed</b> — P(start) 86% · useful DC floor — 50% chance of +2 · differential — 1.5% owned, so a return gains rank on the field</td></tr><tr><td><b>João Pedro</b><span class="pp">FWD CHE</span></td><td class="num">7.5</td><td class="num">5.19</td><td class="rs">likely starter — P(start) 81% · heavily owned (66%) — captaincy here protects rank rather than gaining it · <b>captain</b>: highest EP × P(start) in the XI — the weighting matters because a captain who does not start is a double-weighted zero</td></tr>
+ </table>
+ <h3>Constraint check</h3>
+ <table></table>
+ <h3>Club spread</h3><div class="meta"><span>CRY&nbsp;3, CHE&nbsp;3, IPS&nbsp;2, BOU&nbsp;2, TOT&nbsp;1, EVE&nbsp;1, LIV&nbsp;1, LEE&nbsp;1, SUN&nbsp;1</span></div>
+</div><div class="panel">
+ <div class="meta">
+  <span>Formation <b>5-4-1</b></span><span>Spend <b>£91.0m</b></span>
+  <span>XI EP <b>52.6</b></span><span>Captain <b>João Pedro</b></span>
+  <span>Vice <b>Canvot</b></span><span>Total ownership <b>240.0%</b></span>
+ </div>
+ <div class="pitch"><div class="row"><div class="card"><div class="nm">Pickford</div><div class="tm">GK · EVE · £5.5m</div><div class="st">EP <b>4.0</b> · own 9%</div></div></div><div class="row"><div class="card v"><div class="badge v">V</div><div class="nm">Canvot</div><div class="tm">DEF · CRY · £5.0m</div><div class="st">EP <b>5.2</b> · own 0%</div><div class="dc">DC 84%</div></div><div class="card"><div class="nm">O'Shea</div><div class="tm">DEF · IPS · £4.0m</div><div class="st">EP <b>5.1</b> · own 4%</div></div><div class="card"><div class="nm">Senesi</div><div class="tm">DEF · TOT · £6.0m</div><div class="st">EP <b>5.1</b> · own 8%</div><div class="dc">DC 74%</div></div><div class="card"><div class="nm">Richards</div><div class="tm">DEF · CRY · £5.0m</div><div class="st">EP <b>5.1</b> · own 1%</div><div class="dc">DC 67%</div></div><div class="card"><div class="nm">Lacroix</div><div class="tm">DEF · CHE · £6.0m</div><div class="st">EP <b>4.7</b> · own 9%</div><div class="dc">DC 71%</div></div></div><div class="row"><div class="card"><div class="nm">Palmer</div><div class="tm">MID · CHE · £9.5m</div><div class="st">EP <b>4.7</b> · own 12%</div></div><div class="card"><div class="nm">Szoboszlai</div><div class="tm">MID · LIV · £7.0m</div><div class="st">EP <b>4.6</b> · own 43%</div><div class="dc">DC 30%</div></div><div class="card"><div class="nm">Tavernier</div><div class="tm">MID · BOU · £6.0m</div><div class="st">EP <b>4.6</b> · own 2%</div><div class="dc">DC 21%</div></div><div class="card"><div class="nm">Scott</div><div class="tm">MID · BOU · £6.0m</div><div class="st">EP <b>4.3</b> · own 2%</div><div class="dc">DC 50%</div></div></div><div class="row"><div class="card c"><div class="badge c">C</div><div class="nm">João Pedro</div><div class="tm">FWD · CHE · £7.5m</div><div class="st">EP <b>5.2</b> · own 66%</div></div></div></div>
+ <h3>Bench (autosub order)</h3>
+ <div class="bench"><div class="card"><div class="nm">Raya</div><div class="tm">GK · ARS · £6.0m</div><div class="st">EP <b>3.6</b> · own 38%</div></div><div class="card"><div class="nm">Xhaka</div><div class="tm">MID · SUN · £5.5m</div><div class="st">EP <b>4.2</b> · own 4%</div><div class="dc">DC 43%</div></div><div class="card"><div class="nm">Calvert-Lewin</div><div class="tm">FWD · LEE · £6.0m</div><div class="st">EP <b>2.9</b> · own 30%</div></div><div class="card"><div class="nm">Brobbey</div><div class="tm">FWD · SUN · £6.0m</div><div class="st">EP <b>2.8</b> · own 14%</div></div></div>
+ <h3>Why each pick — generated from the model's own numbers</h3>
+ <table class="why">
+  <tr><th>Player</th><th>£</th><th>EP</th><th>Reasoning</th></tr>
+  <tr><td><b>Pickford</b><span class="pp">GK EVE</span></td><td class="num">5.5</td><td class="num">3.98</td><td class="rs"><b>nailed</b> — P(start) 90%</td></tr><tr><td><b>Canvot</b><span class="pp">DEF CRY</span></td><td class="num">5.0</td><td class="num">5.18</td><td class="rs">likely starter — P(start) 80% · <b>defensive-contribution machine</b> — 84% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · <b>best-value band</b> — 1.04 EP per £m · differential — 0.3% owned, so a return gains rank on the field · <b>vice</b>: second on EP × P(start)</td></tr><tr><td><b>O'Shea</b><span class="pp">DEF IPS</span></td><td class="num">4.0</td><td class="num">5.13</td><td class="rs"><b>nailed</b> — P(start) 90% · <b>best-value band</b> — 1.28 EP per £m</td></tr><tr><td><b>Senesi</b><span class="pp">DEF TOT</span></td><td class="num">6.0</td><td class="num">5.13</td><td class="rs"><b>nailed</b> — P(start) 88% · <b>defensive-contribution machine</b> — 74% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · good value — 0.85 EP per £m</td></tr><tr><td><b>Richards</b><span class="pp">DEF CRY</span></td><td class="num">5.0</td><td class="num">5.07</td><td class="rs">likely starter — P(start) 81% · <b>defensive-contribution machine</b> — 67% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · <b>best-value band</b> — 1.01 EP per £m · differential — 0.7% owned, so a return gains rank on the field</td></tr><tr><td><b>Lacroix</b><span class="pp">DEF CHE</span></td><td class="num">6.0</td><td class="num">4.66</td><td class="rs"><b>nailed</b> — P(start) 87% · <b>defensive-contribution machine</b> — 71% chance of the +2 DC bonus, which pays whether or not the team keeps a clean sheet · good value — 0.78 EP per £m</td></tr><tr><td><b>Palmer</b><span class="pp">MID CHE</span></td><td class="num">9.5</td><td class="num">4.74</td><td class="rs">likely starter — P(start) 78% · <span class='warn'>premium price — only 0.50 EP per £m; the model does not think the ceiling justifies the cost</span></td></tr><tr><td><b>Szoboszlai</b><span class="pp">MID LIV</span></td><td class="num">7.0</td><td class="num">4.62</td><td class="rs"><b>nailed</b> — P(start) 87% · heavily owned (43%) — captaincy here protects rank rather than gaining it</td></tr><tr><td><b>Tavernier</b><span class="pp">MID BOU</span></td><td class="num">6.0</td><td class="num">4.62</td><td class="rs"><b>nailed</b> — P(start) 85% · good value — 0.77 EP per £m · differential — 2.0% owned, so a return gains rank on the field</td></tr><tr><td><b>Scott</b><span class="pp">MID BOU</span></td><td class="num">6.0</td><td class="num">4.27</td><td class="rs"><b>nailed</b> — P(start) 86% · useful DC floor — 50% chance of +2 · differential — 1.5% owned, so a return gains rank on the field</td></tr><tr><td><b>João Pedro</b><span class="pp">FWD CHE</span></td><td class="num">7.5</td><td class="num">5.19</td><td class="rs">likely starter — P(start) 81% · heavily owned (66%) — captaincy here protects rank rather than gaining it · <b>captain</b>: highest EP × P(start) in the XI — the weighting matters because a captain who does not start is a double-weighted zero</td></tr>
+ </table>
+ <h3>Constraint check</h3>
+ <table></table>
+ <h3>Club spread</h3><div class="meta"><span>CHE&nbsp;3, CRY&nbsp;2, SUN&nbsp;2, BOU&nbsp;2, IPS&nbsp;1, TOT&nbsp;1, EVE&nbsp;1, ARS&nbsp;1, LIV&nbsp;1, LEE&nbsp;1</span></div>
+</div>
+<div class="note"><b>How to read this.</b> <b>EP</b> = expected points for the gameweek — the
+model's <i>true total</i>, i.e. already multiplied by P(start) plus a bench-appearance term.
+<b>DC%</b> = probability of the +2 Defensive Contribution bonus. Green ring = captain, yellow = vice.
+<br><br><b>The model.</b> A faithful re-implementation of the FPL Benchwarmers 26/27 methodology,
+reverse-engineered from the published workbook and rebuilt in Python:
+<br>&bull; <b>Clean sheets</b> — Poisson at k=0: <code>P(CS)=e^-&lambda;</code>; two-or-more conceded via the
+tail <code>1-e^-&lambda;(1+&lambda;)</code>, with &lambda; = team xGC/90 scaled to minutes-per-start.
+<br>&bull; <b>Defensive Contribution</b> — threshold 10 (DEF) / 12 (MID,FWD) on real per-90
+defensive actions. <b>Negative binomial</b> for MID/FWD (counts are overdispersed, so a Poisson
+tail understates threshold-clearing: MID actual 0.214 vs Poisson 0.179), <b>Poisson</b> for DEF,
+which per-player out-of-sample calibration showed fits defenders better. The DC fixture term runs
+<b>opposite</b> to clean sheets — a hard opponent means more defending (DEF 7.72 DC vs strong
+attacks, 7.19 vs weak) while clean sheets collapse (0.201 vs 0.342).
+<br>&bull; <b>Understat repair</b> — <code>corrected = r&times;(0.8182+0.0909r)</code>, a quadratic that
+compresses the tails because Understat overstates weak attacks and understates strong defences.
+<br>&bull; <b>Cross-season rolling window</b> — one continuous 76-gameweek axis over two seasons, so a
+"last 6 gameweeks" window at the August boundary uses real data instead of resetting to empty.
+<br>&bull; <b>Fixture multipliers</b> — opponent stat vs league average (the opponent-attack term is
+reflected as <code>1+(1-ratio)</code>); &plusmn;5% home/away; assists inflated <b>39%</b> for FPL
+"fantasy assists"; team nudges and the 1.1 goals boost applied before the Understat repair.
+<br><br><b>Where we deliberately differ.</b> The original has verified defects we did not copy: the
+team nudge is dropped from its bonus term, home/away is applied twice to substitutes, and red cards
+are disabled. We also gate the bench-appearance route on P(start), without which unavailable
+players accrue phantom points.
+<br><br><b>Caveats.</b> Projections rest on 2024-25 and 2025-26 rates — no 2026/27 form exists yet.
+Goals and assists are modelled as <code>rate&times;points</code> rather than <code>P(&ge;1)</code>,
+which mildly over-counts high-xG forwards (a bias shared with the original). Predicted lineups are
+<i>not</i> confirmed teamsheets — those land ~1h before kickoff, after the deadline.</div>
+</div><script>
+function pick(i){
+ document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',i===j));
+ document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',i===j));
+}
+</script></body></html>
